@@ -1,0 +1,23 @@
+# Example SPARQL queries over python_its.owl
+# Run:  python -m its.cli --sparql "<query>"   (prefix its: is pre-declared)
+# Or in Protégé: Window > Tabs > SPARQL Query (add PREFIX its: <http://www.semanticweb.org/python-its/ontology#>)
+
+# 1. Direct prerequisites of every scikit-learn concept
+SELECT ?concept ?prereq WHERE {
+  ?concept its:belongsToLibrary its:ScikitLearn ; its:hasPrerequisite ?prereq .
+}
+
+# 2. All exercises (with type) that assess pandas GroupBy
+SELECT ?ex ?type WHERE {
+  ?ex its:assessesConcept its:Pd_GroupBy ; a ?type .
+  FILTER(?type IN (its:CodingExercise, its:MultipleChoiceQuestion))
+}
+
+# 3. Which concepts should a learner review when they show the "and/or with arrays" misconception?
+SELECT ?concept WHERE { its:MC_AndOrArrays its:remediatedBy ?concept . }
+
+# 4. Advanced concepts and their estimated study time
+SELECT ?c ?min WHERE { ?c its:hasDifficulty its:Advanced ; its:estimatedMinutes ?min . }
+
+# 5. Cross-library links (relatedTo)
+SELECT ?a ?b WHERE { ?a its:relatedTo ?b . }

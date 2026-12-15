@@ -1,0 +1,3301 @@
+@prefix its: <http://www.semanticweb.org/python-its/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/python-its/ontology> a owl:Ontology ;
+    rdfs:comment "Domain + pedagogical ontology for an Intelligent Tutoring System teaching Python, NumPy, pandas, Matplotlib and scikit-learn to undergraduate students."^^xsd:string ;
+    owl:versionInfo "1.0"^^xsd:string .
+
+its:AdvancedConcept a owl:Class ;
+    rdfs:comment "Defined class: concepts of Advanced difficulty."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:Advanced ;
+                        owl:onProperty its:hasDifficulty ] ) ] .
+
+its:BeginnerConcept a owl:Class ;
+    rdfs:comment "Defined class: concepts of Beginner difficulty."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:Beginner ;
+                        owl:onProperty its:hasDifficulty ] ) ] .
+
+its:Ex_Np_Aggregation_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Aggregations and axis – 1"^^xsd:string ;
+    its:assessesConcept its:Np_Aggregation ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_Aggregation_1_Hint1,
+        its:Ex_Np_Aggregation_1_Hint2 ;
+    its:hasPrompt "`scores` has one row per student and one column per subject. Compute `subject_means` (mean of each column) and `best_student` (the row index of the student with the highest total)."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+scores = np.array([[70, 80, 90], [88, 92, 79], [60, 75, 70]])
+subject_means = scores.mean(axis=0)
+best_student = scores.sum(axis=1).argmax()"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+scores = np.array([[70, 80, 90], [88, 92, 79], [60, 75, 70]])"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert np.allclose(subject_means, [72.6667, 82.3333, 79.6667], atol=1e-3), subject_means
+assert best_student == 1, best_student"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Aggregation_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Aggregations and axis – 2"^^xsd:string ;
+    its:assessesConcept its:Np_Aggregation ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_Aggregation_2_Hint1,
+        its:Ex_Np_Aggregation_2_Hint2 ;
+    its:hasOptions "[\"(100,)\", \"(3,)\", \"(1,)\", \"()\"]"^^xsd:string ;
+    its:hasPrompt "For an array of shape (100, 3), what is the shape of `X.mean(axis=0)`?"^^xsd:string ;
+    its:targetsBloomLevel its:Understand .
+
+its:Ex_Np_ArrayCreation_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Creating NumPy arrays – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_OffByOne,
+        its:MC_UndefinedName ;
+    its:assessesConcept its:Np_ArrayCreation ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Np_ArrayCreation_1_Hint1,
+        its:Ex_Np_ArrayCreation_1_Hint2 ;
+    its:hasPrompt "Create `evens`: a NumPy array of the even numbers 0, 2, ..., 20 (inclusive) using np.arange, and `grid`: a 3x4 array of zeros."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+evens = np.arange(0, 21, 2)
+grid = np.zeros((3, 4))"""^^xsd:string ;
+    its:hasStarterCode "import numpy as np"^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert isinstance(evens, np.ndarray)
+assert evens.tolist() == list(range(0, 21, 2)), evens
+assert grid.shape == (3, 4) and (grid == 0).all()"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Attributes_1 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Array attributes (shape, dtype, ndim) – 1"^^xsd:string ;
+    its:assessesConcept its:Np_Attributes ;
+    its:correctOptionIndex 2 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Np_Attributes_1_Hint1,
+        its:Ex_Np_Attributes_1_Hint2 ;
+    its:hasOptions "[\"3\", \"11\", \"40\", \"(4, 5, 2)\"]"^^xsd:string ;
+    its:hasPrompt "For `a = np.ones((4, 5, 2))`, what is `a.size`?"^^xsd:string ;
+    its:targetsBloomLevel its:Remember .
+
+its:Ex_Np_BooleanMask_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Boolean masking and filtering – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_AndOrArrays ;
+    its:assessesConcept its:Np_BooleanMask ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_BooleanMask_1_Hint1,
+        its:Ex_Np_BooleanMask_1_Hint2 ;
+    its:hasPrompt "Given `temps`, create `mild` with only the temperatures between 15 and 25 inclusive, and `clipped` where negative temperatures are replaced by 0 (use np.where)."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+temps = np.array([-5, 12, 15, 22, 25, 31, -1])
+mild = temps[(temps >= 15) & (temps <= 25)]
+clipped = np.where(temps < 0, 0, temps)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+temps = np.array([-5, 12, 15, 22, 25, 31, -1])"""^^xsd:string ;
+    its:hasTestCode """assert mild.tolist() == [15, 22, 25], mild
+assert clipped.tolist() == [0, 12, 15, 22, 25, 31, 0], clipped"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Broadcasting_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Broadcasting – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NoneReturn,
+        its:MC_ShapeMismatch ;
+    its:assessesConcept its:Np_Broadcasting ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Np_Broadcasting_1_Hint1,
+        its:Ex_Np_Broadcasting_1_Hint2 ;
+    its:hasPrompt "Write `standardize(X)` that returns X with each COLUMN standardized to mean 0 and std 1 (use X.mean(axis=0) and X.std(axis=0)), using broadcasting and no loops."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+
+def standardize(X):
+    return (X - X.mean(axis=0)) / X.std(axis=0)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+
+def standardize(X):
+    pass"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+X = np.array([[1., 10.], [2., 20.], [3., 30.]])
+Z = standardize(X)
+assert Z.shape == X.shape
+assert np.allclose(Z.mean(axis=0), 0) and np.allclose(Z.std(axis=0), 1), Z"""^^xsd:string ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Ex_Np_Broadcasting_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Broadcasting – 2"^^xsd:string ;
+    its:addressesMisconception its:MC_ShapeMismatch ;
+    its:assessesConcept its:Np_Broadcasting ;
+    its:correctOptionIndex 2 ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Np_Broadcasting_2_Hint1,
+        its:Ex_Np_Broadcasting_2_Hint2 ;
+    its:hasOptions "[\"A + np.ones(3)\", \"A + np.ones((4, 1))\", \"A + np.ones(4)\", \"A + 5\"]"^^xsd:string ;
+    its:hasPrompt "Which operation raises a broadcasting error when A has shape (4, 3)?"^^xsd:string ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Ex_Np_Indexing_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Indexing and slicing arrays – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_OffByOne ;
+    its:assessesConcept its:Np_Indexing ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Np_Indexing_1_Hint1,
+        its:Ex_Np_Indexing_1_Hint2 ;
+    its:hasPrompt "Given `m = np.arange(1, 13).reshape(3, 4)`, extract `second_col` (the 2nd column), `last_row` (the last row) and `center` (rows 1-2, columns 1-2 as a 2x2 array)."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+m = np.arange(1, 13).reshape(3, 4)
+second_col = m[:, 1]
+last_row = m[-1]
+center = m[1:3, 1:3]"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+m = np.arange(1, 13).reshape(3, 4)"""^^xsd:string ;
+    its:hasTestCode """assert second_col.tolist() == [2, 6, 10]
+assert last_row.tolist() == [9, 10, 11, 12]
+assert center.tolist() == [[6, 7], [10, 11]]"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_LinearAlgebra_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Linear algebra – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_ShapeMismatch ;
+    its:assessesConcept its:Np_LinearAlgebra ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Np_LinearAlgebra_1_Hint1,
+        its:Ex_Np_LinearAlgebra_1_Hint2 ;
+    its:hasPrompt "Solve the system 2x + y = 5 and x + 3y = 10. Store the solution array [x, y] in `sol` using np.linalg.solve."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+A = np.array([[2, 1], [1, 3]])
+b = np.array([5, 10])
+sol = np.linalg.solve(A, b)"""^^xsd:string ;
+    its:hasStarterCode "import numpy as np"^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert np.allclose(sol, [1, 3]), sol"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Random_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Random numbers – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_OffByOne ;
+    its:assessesConcept its:Np_Random ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_Random_1_Hint1,
+        its:Ex_Np_Random_1_Hint2 ;
+    its:hasPrompt "Using `np.random.default_rng(0)`, create `dice`: 1000 integer rolls of a six-sided die (values 1-6)."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+rng = np.random.default_rng(0)
+dice = rng.integers(1, 7, size=1000)"""^^xsd:string ;
+    its:hasStarterCode "import numpy as np"^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert dice.shape == (1000,)
+assert dice.min() == 1 and dice.max() == 6, (dice.min(), dice.max())"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Reshape_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Reshaping and stacking – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_ShapeMismatch ;
+    its:assessesConcept its:Np_Reshape ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_Reshape_1_Hint1,
+        its:Ex_Np_Reshape_1_Hint2 ;
+    its:hasPrompt "Turn `flat = np.arange(12)` into `table` with 4 rows (let NumPy infer the columns), then create `stacked` by vertically stacking `table` on top of itself."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+flat = np.arange(12)
+table = flat.reshape(4, -1)
+stacked = np.vstack([table, table])"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+flat = np.arange(12)"""^^xsd:string ;
+    its:hasTestCode """assert table.shape == (4, 3), table.shape
+assert stacked.shape == (8, 3), stacked.shape"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Np_Vectorization_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Vectorized operations and ufuncs – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NoneReturn ;
+    its:assessesConcept its:Np_Vectorization ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Np_Vectorization_1_Hint1,
+        its:Ex_Np_Vectorization_1_Hint2 ;
+    its:hasPrompt "Write `celsius_to_f(c)` that converts a NumPy array of Celsius temperatures to Fahrenheit (F = C * 9/5 + 32) WITHOUT a Python loop."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+
+def celsius_to_f(c):
+    return c * 9 / 5 + 32"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+
+def celsius_to_f(c):
+    pass"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+r = celsius_to_f(np.array([0, 100, -40]))
+assert np.allclose(r, [32, 212, -40]), r
+assert 'for ' not in __student_source__ and 'while' not in __student_source__, 'do not use a loop'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Apply_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Transforming columns (apply, map, vectorized) – 1"^^xsd:string ;
+    its:assessesConcept its:Pd_Apply ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Pd_Apply_1_Hint1,
+        its:Ex_Pd_Apply_1_Hint2 ;
+    its:hasPrompt "Add a column 'result' to `df` that is 'pass' if score >= 50 else 'fail', and a column 'name_len' with the length of each name."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'name': ['Asha', 'Bo', 'Chen'], 'score': [45, 50, 91]})
+df['result'] = df['score'].apply(lambda s: 'pass' if s >= 50 else 'fail')
+df['name_len'] = df['name'].str.len()"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'name': ['Asha', 'Bo', 'Chen'], 'score': [45, 50, 91]})"""^^xsd:string ;
+    its:hasTestCode """assert df['result'].tolist() == ['fail', 'pass', 'pass'], df['result'].tolist()
+assert df['name_len'].tolist() == [4, 2, 4]"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_DataFrame_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Creating DataFrames – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_KeyMissing ;
+    its:assessesConcept its:Pd_DataFrame ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Pd_DataFrame_1_Hint1,
+        its:Ex_Pd_DataFrame_1_Hint2 ;
+    its:hasPrompt "Create a DataFrame `df` with columns 'name' (['Asha','Ben','Chen']) and 'score' ([88, 74, 91]). Then store the number of rows in `n_rows` and the mean score in `avg`."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'name': ['Asha','Ben','Chen'], 'score': [88, 74, 91]})
+n_rows = df.shape[0]
+avg = df['score'].mean()"""^^xsd:string ;
+    its:hasStarterCode "import pandas as pd"^^xsd:string ;
+    its:hasTestCode """import pandas as pd
+assert list(df.columns) == ['name', 'score']
+assert n_rows == 3
+assert abs(avg - 84.3333) < 1e-3"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Filtering_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Filtering rows – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_AndOrArrays ;
+    its:assessesConcept its:Pd_Filtering ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Pd_Filtering_1_Hint1,
+        its:Ex_Pd_Filtering_1_Hint2 ;
+    its:hasPrompt "From `df`, create `high_cs`: students in the 'CS' dept with score above 80."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'name': list('ABCDE'), 'dept': ['CS','EE','CS','CS','EE'], 'score': [85, 90, 70, 95, 60]})
+high_cs = df[(df['dept'] == 'CS') & (df['score'] > 80)]"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'name': list('ABCDE'), 'dept': ['CS','EE','CS','CS','EE'], 'score': [85, 90, 70, 95, 60]})"""^^xsd:string ;
+    its:hasTestCode "assert high_cs['name'].tolist() == ['A', 'D'], high_cs"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_GroupBy_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "GroupBy and aggregation – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_KeyMissing ;
+    its:assessesConcept its:Pd_GroupBy ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Pd_GroupBy_1_Hint1,
+        its:Ex_Pd_GroupBy_1_Hint2 ;
+    its:hasPrompt "Compute `dept_stats`: a DataFrame indexed by 'dept' with columns 'mean_salary' and 'headcount' (use groupby with named aggregation)."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'dept': ['CS','EE','CS','ME','EE','CS'], 'salary': [100, 80, 120, 70, 90, 110]})
+dept_stats = df.groupby('dept').agg(mean_salary=('salary', 'mean'), headcount=('salary', 'count'))"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'dept': ['CS','EE','CS','ME','EE','CS'], 'salary': [100, 80, 120, 70, 90, 110]})"""^^xsd:string ;
+    its:hasTestCode """assert set(dept_stats.columns) == {'mean_salary', 'headcount'}, dept_stats.columns
+assert dept_stats.loc['CS', 'mean_salary'] == 110 and dept_stats.loc['CS', 'headcount'] == 3
+assert dept_stats.loc['EE', 'mean_salary'] == 85"""^^xsd:string ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Ex_Pd_Merge_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Merging and joining – 1"^^xsd:string ;
+    its:assessesConcept its:Pd_Merge ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Pd_Merge_1_Hint1,
+        its:Ex_Pd_Merge_1_Hint2 ;
+    its:hasPrompt "Merge `students` and `marks` so that EVERY student appears (even without marks). Store it in `merged`."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+students = pd.DataFrame({'sid': [1, 2, 3], 'name': ['Asha', 'Ben', 'Chen']})
+marks = pd.DataFrame({'sid': [1, 3], 'mark': [88, 91]})
+merged = pd.merge(students, marks, on='sid', how='left')"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+students = pd.DataFrame({'sid': [1, 2, 3], 'name': ['Asha', 'Ben', 'Chen']})
+marks = pd.DataFrame({'sid': [1, 3], 'mark': [88, 91]})"""^^xsd:string ;
+    its:hasTestCode """assert len(merged) == 3, len(merged)
+assert merged['mark'].isna().sum() == 1"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_MissingData_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Handling missing data – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_InplaceAssumption ;
+    its:assessesConcept its:Pd_MissingData ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Pd_MissingData_1_Hint1,
+        its:Ex_Pd_MissingData_1_Hint2 ;
+    its:hasPrompt "In `df`, fill the missing 'age' values with the column median, and drop rows where 'city' is missing. Store the result back in `df`."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+import numpy as np
+df = pd.DataFrame({'age': [20, np.nan, 30, 40], 'city': ['KTM', 'PKR', None, 'KTM']})
+df['age'] = df['age'].fillna(df['age'].median())
+df = df.dropna(subset=['city'])"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+import numpy as np
+df = pd.DataFrame({'age': [20, np.nan, 30, 40], 'city': ['KTM', 'PKR', None, 'KTM']})"""^^xsd:string ;
+    its:hasTestCode """assert df['age'].isna().sum() == 0, 'age still contains NaN (did you assign the result back?)'
+assert df['city'].isna().sum() == 0, 'city still contains NaN values remain'
+assert len(df) == 3 and df['age'].tolist() == [20.0, 30.0, 40.0], df"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Pivot_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Pivot tables and reshaping – 1"^^xsd:string ;
+    its:assessesConcept its:Pd_Pivot ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Pd_Pivot_1_Hint1,
+        its:Ex_Pd_Pivot_1_Hint2 ;
+    its:hasPrompt "Create `table`: a pivot table of total revenue with regions as rows and years as columns."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+sales = pd.DataFrame({'region': ['N','N','S','S','N'], 'year': [2023, 2024, 2023, 2024, 2024], 'revenue': [10, 12, 7, 9, 3]})
+table = pd.pivot_table(sales, index='region', columns='year', values='revenue', aggfunc='sum')"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+sales = pd.DataFrame({'region': ['N','N','S','S','N'], 'year': [2023, 2024, 2023, 2024, 2024], 'revenue': [10, 12, 7, 9, 3]})"""^^xsd:string ;
+    its:hasTestCode """assert table.loc['N', 2024] == 15 and table.loc['S', 2023] == 7, table
+assert table.shape == (2, 2)"""^^xsd:string ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Ex_Pd_ReadData_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Reading and writing data (CSV) – 1"^^xsd:string ;
+    its:assessesConcept its:Pd_ReadData ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Pd_ReadData_1_Hint1,
+        its:Ex_Pd_ReadData_1_Hint2 ;
+    its:hasPrompt "The variable `csv_text` holds CSV data. Read it into a DataFrame `df` using pd.read_csv and io.StringIO, using the 'id' column as the index."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+import io
+csv_text = 'id,name,score\\n1,Asha,88\\n2,Ben,74\\n'
+df = pd.read_csv(io.StringIO(csv_text), index_col='id')"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+import io
+csv_text = 'id,name,score\\n1,Asha,88\\n2,Ben,74\\n'"""^^xsd:string ;
+    its:hasTestCode """assert df.index.name == 'id', df.index.name
+assert df.loc[2, 'name'] == 'Ben'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Selection_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Selecting data (loc / iloc) – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_KeyMissing,
+        its:MC_LocIloc ;
+    its:assessesConcept its:Pd_Selection ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Pd_Selection_1_Hint1,
+        its:Ex_Pd_Selection_1_Hint2 ;
+    its:hasPrompt "From `df`, select `names` (the 'name' column as a Series), `first_two` (the first two rows by POSITION, all columns) and `ben_score` (Ben's score using .loc with the index label 'b')."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'name': ['Asha', 'Ben', 'Chen'], 'score': [88, 74, 91]}, index=['a', 'b', 'c'])
+names = df['name']
+first_two = df.iloc[:2]
+ben_score = df.loc['b', 'score']"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'name': ['Asha', 'Ben', 'Chen'], 'score': [88, 74, 91]}, index=['a', 'b', 'c'])"""^^xsd:string ;
+    its:hasTestCode """import pandas as pd
+assert isinstance(names, pd.Series) and names.tolist() == ['Asha', 'Ben', 'Chen']
+assert first_two.shape == (2, 2) and first_two.index.tolist() == ['a', 'b']
+assert ben_score == 74"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Selection_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Selecting data (loc / iloc) – 2"^^xsd:string ;
+    its:addressesMisconception its:MC_LocIloc ;
+    its:assessesConcept its:Pd_Selection ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Pd_Selection_2_Hint1,
+        its:Ex_Pd_Selection_2_Hint2 ;
+    its:hasOptions "[\"3\", \"4\", \"5\", \"Error\"]"^^xsd:string ;
+    its:hasPrompt "For a DataFrame with default integer index 0..9, how many rows does `df.loc[2:5]` return?"^^xsd:string ;
+    its:targetsBloomLevel its:Understand .
+
+its:Ex_Pd_Series_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "pandas Series – 1"^^xsd:string ;
+    its:assessesConcept its:Pd_Series ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Pd_Series_1_Hint1,
+        its:Ex_Pd_Series_1_Hint2 ;
+    its:hasPrompt "Create a Series `pop` from the dict {'KTM': 1.4, 'PKR': 0.5, 'LTP': 0.3} (millions) and store the name of the city with the largest population in `biggest`."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+pop = pd.Series({'KTM': 1.4, 'PKR': 0.5, 'LTP': 0.3})
+biggest = pop.idxmax()"""^^xsd:string ;
+    its:hasStarterCode "import pandas as pd"^^xsd:string ;
+    its:hasTestCode """import pandas as pd
+assert isinstance(pop, pd.Series) and pop['PKR'] == 0.5
+assert biggest == 'KTM', biggest"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Pd_Sorting_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Sorting and ranking – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_InplaceAssumption ;
+    its:assessesConcept its:Pd_Sorting ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Pd_Sorting_1_Hint1,
+        its:Ex_Pd_Sorting_1_Hint2 ;
+    its:hasPrompt "Create `top2`: the two rows of `df` with the highest score, highest first."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'name': ['A', 'B', 'C', 'D'], 'score': [70, 95, 88, 60]})
+top2 = df.sort_values('score', ascending=False).head(2)"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'name': ['A', 'B', 'C', 'D'], 'score': [70, 95, 88, 60]})"""^^xsd:string ;
+    its:hasTestCode "assert top2['name'].tolist() == ['B', 'C'], top2"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_BarHist_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Bar charts and histograms – 1"^^xsd:string ;
+    its:assessesConcept its:Plt_BarHist ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Plt_BarHist_1_Hint1 ;
+    its:hasPrompt "On `ax`, draw a histogram of `data` with exactly 20 bins."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+import matplotlib.pyplot as plt
+data = np.random.default_rng(1).normal(size=300)
+fig, ax = plt.subplots()
+ax.hist(data, bins=20)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+import matplotlib.pyplot as plt
+data = np.random.default_rng(1).normal(size=300)
+fig, ax = plt.subplots()"""^^xsd:string ;
+    its:hasTestCode "assert len(ax.patches) == 20, f'expected 20 bars, got {len(ax.patches)}'"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_BarHist_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Bar charts and histograms – 2"^^xsd:string ;
+    its:assessesConcept its:Plt_BarHist ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Plt_BarHist_2_Hint1 ;
+    its:hasOptions "[\"Pie chart\", \"Histogram\", \"Line plot\", \"Bar chart of each student\"]"^^xsd:string ;
+    its:hasPrompt "You want to show how exam marks are distributed across 300 students. Which chart fits best?"^^xsd:string ;
+    its:targetsBloomLevel its:Understand .
+
+its:Ex_Plt_Basics_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Line plots with pyplot – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_UndefinedName ;
+    its:assessesConcept its:Plt_Basics ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Plt_Basics_1_Hint1,
+        its:Ex_Plt_Basics_1_Hint2 ;
+    its:hasPrompt "Using the object-oriented API, create `fig, ax` with plt.subplots() and plot y = x**2 for x = np.arange(10) as a line."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+import matplotlib.pyplot as plt
+x = np.arange(10)
+fig, ax = plt.subplots()
+ax.plot(x, x**2)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+import matplotlib.pyplot as plt"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+lines = ax.get_lines()
+assert len(lines) == 1, 'expected exactly one line'
+assert np.allclose(lines[0].get_ydata(), np.arange(10) ** 2)"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_Customize_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Styling and saving figures – 1"^^xsd:string ;
+    its:assessesConcept its:Plt_Customize ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Plt_Customize_1_Hint1,
+        its:Ex_Plt_Customize_1_Hint2 ;
+    its:hasPrompt "Plot y against x as a red dashed line with circle markers on `ax`, set the y-axis limits to (0, 10), and save the figure to the path stored in `out_path`."^^xsd:string ;
+    its:hasSolutionCode """import matplotlib.pyplot as plt
+import tempfile, os
+out_path = os.path.join(tempfile.mkdtemp(), 'plot.png')
+x = [1, 2, 3]
+y = [2, 5, 3]
+fig, ax = plt.subplots()
+ax.plot(x, y, color='red', linestyle='--', marker='o')
+ax.set_ylim(0, 10)
+fig.savefig(out_path)"""^^xsd:string ;
+    its:hasStarterCode """import matplotlib.pyplot as plt
+import tempfile, os
+out_path = os.path.join(tempfile.mkdtemp(), 'plot.png')
+x = [1, 2, 3]
+y = [2, 5, 3]
+fig, ax = plt.subplots()"""^^xsd:string ;
+    its:hasTestCode """import os
+line = ax.get_lines()[0]
+assert line.get_linestyle() == '--', line.get_linestyle()
+assert line.get_marker() == 'o'
+assert ax.get_ylim() == (0.0, 10.0), ax.get_ylim()
+assert os.path.exists(out_path), 'figure was not saved'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_Labels_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Titles, labels and legends – 1"^^xsd:string ;
+    its:assessesConcept its:Plt_Labels ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Plt_Labels_1_Hint1,
+        its:Ex_Plt_Labels_1_Hint2 ;
+    its:hasPrompt "Plot sin and cos of x on the same Axes `ax` with labels 'sin' and 'cos', set the title to 'Waves', the x-label to 'x' and show a legend."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+import matplotlib.pyplot as plt
+x = np.linspace(0, 2 * np.pi, 50)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x), label='sin')
+ax.plot(x, np.cos(x), label='cos')
+ax.set_title('Waves')
+ax.set_xlabel('x')
+ax.legend()"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+import matplotlib.pyplot as plt
+x = np.linspace(0, 2 * np.pi, 50)
+fig, ax = plt.subplots()"""^^xsd:string ;
+    its:hasTestCode """assert ax.get_title() == 'Waves', ax.get_title()
+assert ax.get_xlabel() == 'x'
+assert ax.get_legend() is not None, 'call ax.legend()'
+assert sorted(t.get_text() for t in ax.get_legend().get_texts()) == ['cos', 'sin']"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_PandasPlot_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Plotting from pandas – 1"^^xsd:string ;
+    its:assessesConcept its:Plt_PandasPlot ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Plt_PandasPlot_1_Hint1,
+        its:Ex_Plt_PandasPlot_1_Hint2 ;
+    its:hasPrompt "Plot the mean score per dept as a bar chart using pandas' .plot(kind='bar'). Store the returned Axes in `ax` and set its y-label to 'Mean score'."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.DataFrame({'dept': ['CS', 'EE', 'CS', 'ME'], 'score': [80, 70, 90, 60]})
+ax = df.groupby('dept')['score'].mean().plot(kind='bar')
+ax.set_ylabel('Mean score')"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.DataFrame({'dept': ['CS', 'EE', 'CS', 'ME'], 'score': [80, 70, 90, 60]})"""^^xsd:string ;
+    its:hasTestCode """assert len(ax.patches) == 3, 'expected 3 bars (one per dept)'
+assert ax.get_ylabel() == 'Mean score'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_Scatter_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Scatter plots – 1"^^xsd:string ;
+    its:assessesConcept its:Plt_Scatter ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Plt_Scatter_1_Hint1 ;
+    its:hasPrompt "Make a scatter plot on `ax` of `hours` (x) against `score` (y)."^^xsd:string ;
+    its:hasSolutionCode """import matplotlib.pyplot as plt
+hours = [1, 2, 3, 4, 5]
+score = [52, 60, 71, 80, 88]
+fig, ax = plt.subplots()
+ax.scatter(hours, score)"""^^xsd:string ;
+    its:hasStarterCode """import matplotlib.pyplot as plt
+hours = [1, 2, 3, 4, 5]
+score = [52, 60, 71, 80, 88]
+fig, ax = plt.subplots()"""^^xsd:string ;
+    its:hasTestCode """cols = ax.collections
+assert len(cols) == 1, 'expected one scatter collection'
+assert cols[0].get_offsets().shape == (5, 2)"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Plt_Subplots_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Multiple subplots – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_AttributeMisuse,
+        its:MC_OffByOne ;
+    its:assessesConcept its:Plt_Subplots ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Plt_Subplots_1_Hint1,
+        its:Ex_Plt_Subplots_1_Hint2 ;
+    its:hasPrompt "Create a figure with a 1x2 grid of Axes called `axes`. Plot a histogram of `data` on the left Axes and a boxplot of `data` on the right Axes."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+import matplotlib.pyplot as plt
+data = np.random.default_rng(2).normal(size=200)
+fig, axes = plt.subplots(1, 2)
+axes[0].hist(data)
+axes[1].boxplot(data)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+import matplotlib.pyplot as plt
+data = np.random.default_rng(2).normal(size=200)"""^^xsd:string ;
+    its:hasTestCode """assert axes.shape == (2,), axes.shape
+assert len(axes[0].patches) > 0, 'left axes should contain a histogram'
+assert len(axes[1].lines) > 0, 'right axes should contain a boxplot'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Comprehensions_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "List and dict comprehensions – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_OffByOne ;
+    its:assessesConcept its:Py_Comprehensions ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Py_Comprehensions_1_Hint1,
+        its:Ex_Py_Comprehensions_1_Hint2 ;
+    its:hasPrompt "Using ONE list comprehension, create `squares_of_odds` containing the squares of the odd numbers from 1 to 15 inclusive."^^xsd:string ;
+    its:hasSolutionCode "squares_of_odds = [x**2 for x in range(1, 16) if x % 2 == 1]"^^xsd:string ;
+    its:hasStarterCode ""^^xsd:string ;
+    its:hasTestCode "assert squares_of_odds == [1, 9, 25, 49, 81, 121, 169, 225], squares_of_odds"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Conditionals_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Conditionals (if/elif/else) – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_IndentScope,
+        its:MC_NoneReturn ;
+    its:assessesConcept its:Py_Conditionals ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Conditionals_1_Hint1,
+        its:Ex_Py_Conditionals_1_Hint2 ;
+    its:hasPrompt "Write `grade(score)` returning 'A' for score >= 80, 'B' for 65-79, 'C' for 50-64 and 'F' below 50."^^xsd:string ;
+    its:hasSolutionCode """def grade(score):
+    if score >= 80:
+        return 'A'
+    elif score >= 65:
+        return 'B'
+    elif score >= 50:
+        return 'C'
+    return 'F'"""^^xsd:string ;
+    its:hasStarterCode """def grade(score):
+    pass"""^^xsd:string ;
+    its:hasTestCode "assert [grade(s) for s in (95, 80, 79, 65, 64, 50, 49, 0)] == ['A','A','B','B','C','C','F','F']"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Dicts_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Dictionaries – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_KeyMissing ;
+    its:assessesConcept its:Py_Dicts ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Dicts_1_Hint1,
+        its:Ex_Py_Dicts_1_Hint2 ;
+    its:hasPrompt "Write `word_count(text)` that returns a dict mapping each lower-cased word to how many times it occurs."^^xsd:string ;
+    its:hasSolutionCode """def word_count(text):
+    counts = {}
+    for w in text.lower().split():
+        counts[w] = counts.get(w, 0) + 1
+    return counts"""^^xsd:string ;
+    its:hasStarterCode """def word_count(text):
+    counts = {}
+    # your code
+    return counts"""^^xsd:string ;
+    its:hasTestCode """r = word_count('the cat and The hat')
+assert r == {'the': 2, 'cat': 1, 'and': 1, 'hat': 1}, r
+assert word_count('') == {}"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Exceptions_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Exception handling – 1"^^xsd:string ;
+    its:assessesConcept its:Py_Exceptions ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Py_Exceptions_1_Hint1,
+        its:Ex_Py_Exceptions_1_Hint2 ;
+    its:hasPrompt "Write `safe_divide(a, b)` that returns a / b, or None if b is zero. Use try/except, not an if."^^xsd:string ;
+    its:hasSolutionCode """def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None"""^^xsd:string ;
+    its:hasStarterCode """def safe_divide(a, b):
+    pass"""^^xsd:string ;
+    its:hasTestCode """assert safe_divide(6, 3) == 2
+assert safe_divide(1, 0) is None
+assert 'except' in __student_source__, 'use try/except'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_FileIO_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "File input/output – 1"^^xsd:string ;
+    its:assessesConcept its:Py_FileIO ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Py_FileIO_1_Hint1,
+        its:Ex_Py_FileIO_1_Hint2 ;
+    its:hasPrompt "Write `save_and_count(path, lines)` that writes each string in `lines` to `path` on its own line, then reads the file back and returns the number of lines."^^xsd:string ;
+    its:hasSolutionCode """def save_and_count(path, lines):
+    with open(path, 'w') as f:
+        for line in lines:
+            f.write(line + '\\n')
+    with open(path) as f:
+        return len(f.read().splitlines())"""^^xsd:string ;
+    its:hasStarterCode """def save_and_count(path, lines):
+    pass"""^^xsd:string ;
+    its:hasTestCode """import tempfile, os
+p = os.path.join(tempfile.mkdtemp(), 't.txt')
+assert save_and_count(p, ['a', 'b', 'c']) == 3
+assert open(p).read().splitlines() == ['a', 'b', 'c']"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Functions_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Functions – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NoneReturn ;
+    its:assessesConcept its:Py_Functions ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Functions_1_Hint1,
+        its:Ex_Py_Functions_1_Hint2 ;
+    its:hasPrompt "Write `normalize(values)` that returns a new list where each value is divided by the maximum value. Example: normalize([2, 4, 8]) -> [0.25, 0.5, 1.0]."^^xsd:string ;
+    its:hasSolutionCode """def normalize(values):
+    m = max(values)
+    return [v / m for v in values]"""^^xsd:string ;
+    its:hasStarterCode """def normalize(values):
+    pass"""^^xsd:string ;
+    its:hasTestCode """assert normalize([2, 4, 8]) == [0.25, 0.5, 1.0]
+assert normalize([5]) == [1.0]"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Lambda_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Lambda and higher-order functions – 1"^^xsd:string ;
+    its:assessesConcept its:Py_Lambda ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Py_Lambda_1_Hint1,
+        its:Ex_Py_Lambda_1_Hint2 ;
+    its:hasPrompt "Given `students = [('Asha', 88), ('Ben', 74), ('Chen', 91)]`, create `ranked`: the list sorted by score, highest first, using sorted() with a lambda."^^xsd:string ;
+    its:hasSolutionCode """students = [('Asha', 88), ('Ben', 74), ('Chen', 91)]
+ranked = sorted(students, key=lambda s: s[1], reverse=True)"""^^xsd:string ;
+    its:hasStarterCode "students = [('Asha', 88), ('Ben', 74), ('Chen', 91)]"^^xsd:string ;
+    its:hasTestCode "assert ranked == [('Chen', 91), ('Asha', 88), ('Ben', 74)], ranked"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Lists_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Lists – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_OffByOne ;
+    its:assessesConcept its:Py_Lists ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Lists_1_Hint1,
+        its:Ex_Py_Lists_1_Hint2 ;
+    its:hasPrompt "Given `nums = [4, 8, 15, 16, 23, 42]`, create `first_three` (the first three items), `last` (the last item) and `total` (sum of all items)."^^xsd:string ;
+    its:hasSolutionCode """nums = [4, 8, 15, 16, 23, 42]
+first_three = nums[:3]
+last = nums[-1]
+total = sum(nums)"""^^xsd:string ;
+    its:hasStarterCode "nums = [4, 8, 15, 16, 23, 42]"^^xsd:string ;
+    its:hasTestCode """assert first_three == [4, 8, 15], first_three
+assert last == 42, last
+assert total == 108, total"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Loops_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Loops (for/while) – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_IndentScope,
+        its:MC_NoneReturn ;
+    its:assessesConcept its:Py_Loops ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Loops_1_Hint1,
+        its:Ex_Py_Loops_1_Hint2 ;
+    its:hasPrompt "Write `count_evens(nums)` that returns how many even numbers are in the list, using a for loop."^^xsd:string ;
+    its:hasSolutionCode """def count_evens(nums):
+    c = 0
+    for n in nums:
+        if n % 2 == 0:
+            c += 1
+    return c"""^^xsd:string ;
+    its:hasStarterCode """def count_evens(nums):
+    pass"""^^xsd:string ;
+    its:hasTestCode """assert count_evens([1, 2, 3, 4, 6]) == 3
+assert count_evens([]) == 0
+assert count_evens([1, 3]) == 0"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Loops_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Loops (for/while) – 2"^^xsd:string ;
+    its:assessesConcept its:Py_Loops ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Loops_2_Hint1,
+        its:Ex_Py_Loops_2_Hint2 ;
+    its:hasOptions "[\"2\", \"3\", \"4\", \"8\"]"^^xsd:string ;
+    its:hasPrompt "How many times does the body of `for i in range(2, 10, 3):` execute?"^^xsd:string ;
+    its:targetsBloomLevel its:Understand .
+
+its:Ex_Py_Modules_1 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Modules and imports – 1"^^xsd:string ;
+    its:assessesConcept its:Py_Modules ;
+    its:correctOptionIndex 2 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Modules_1_Hint1,
+        its:Ex_Py_Modules_1_Hint2 ;
+    its:hasOptions "[\"import numpy\", \"from numpy import *\", \"import numpy as np\", \"include numpy\"]"^^xsd:string ;
+    its:hasPrompt "Which statement lets you write `np.array(...)`?"^^xsd:string ;
+    its:targetsBloomLevel its:Remember .
+
+its:Ex_Py_OOP_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Classes and objects – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_AttributeMisuse ;
+    its:assessesConcept its:Py_OOP ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Py_OOP_1_Hint1,
+        its:Ex_Py_OOP_1_Hint2 ;
+    its:hasPrompt "Write a class `BankAccount` with `__init__(self, owner, balance=0)`, a `deposit(amount)` method, and a `withdraw(amount)` method that raises ValueError if the amount exceeds the balance."^^xsd:string ;
+    its:hasSolutionCode """class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise ValueError('insufficient funds')
+        self.balance -= amount"""^^xsd:string ;
+    its:hasStarterCode ""^^xsd:string ;
+    its:hasTestCode """acc = BankAccount('Asha')
+acc.deposit(100)
+acc.withdraw(30)
+assert acc.balance == 70 and acc.owner == 'Asha'
+try:
+    acc.withdraw(1000)
+    raise AssertionError('withdraw should raise ValueError')
+except ValueError:
+    pass"""^^xsd:string ;
+    its:targetsBloomLevel its:Create .
+
+its:Ex_Py_Operators_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Operators and expressions – 1"^^xsd:string ;
+    its:assessesConcept its:Py_Operators ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Operators_1_Hint1,
+        its:Ex_Py_Operators_1_Hint2 ;
+    its:hasPrompt "Given `minutes = 135`, compute `hours` (whole hours) and `remaining` (leftover minutes) using floor division and modulo."^^xsd:string ;
+    its:hasSolutionCode """minutes = 135
+hours = minutes // 60
+remaining = minutes % 60"""^^xsd:string ;
+    its:hasStarterCode """minutes = 135
+hours = None
+remaining = None"""^^xsd:string ;
+    its:hasTestCode """assert hours == 2, f"hours should be 2, got {hours}"
+assert remaining == 15, f"remaining should be 15, got {remaining}\""""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Strings_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Strings and f-strings – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NoneReturn,
+        its:MC_OffByOne ;
+    its:assessesConcept its:Py_Strings ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Strings_1_Hint1,
+        its:Ex_Py_Strings_1_Hint2 ;
+    its:hasPrompt "Write a function `initials(full_name)` that returns the upper-case initials of a name, e.g. initials('ada lovelace') -> 'AL'. Ignore extra spaces."^^xsd:string ;
+    its:hasSolutionCode """def initials(full_name):
+    return ''.join(w[0].upper() for w in full_name.split())"""^^xsd:string ;
+    its:hasStarterCode """def initials(full_name):
+    pass"""^^xsd:string ;
+    its:hasTestCode """assert initials('ada lovelace') == 'AL', initials('ada lovelace')
+assert initials('  guido  van rossum ') == 'GVR'
+assert initials('x') == 'X'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_TuplesSets_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Tuples and sets – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NoneReturn ;
+    its:assessesConcept its:Py_TuplesSets ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_TuplesSets_1_Hint1,
+        its:Ex_Py_TuplesSets_1_Hint2 ;
+    its:hasPrompt "Write `common_tags(a, b)` that returns a **sorted list** of the tags present in both lists a and b, without duplicates."^^xsd:string ;
+    its:hasSolutionCode """def common_tags(a, b):
+    return sorted(set(a) & set(b))"""^^xsd:string ;
+    its:hasStarterCode """def common_tags(a, b):
+    pass"""^^xsd:string ;
+    its:hasTestCode """assert common_tags(['ml', 'python', 'ml'], ['python', 'ml', 'r']) == ['ml', 'python']
+assert common_tags([], ['x']) == []"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Py_Variables_1 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Variables and data types – 1"^^xsd:string ;
+    its:assessesConcept its:Py_Variables ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Variables_1_Hint1,
+        its:Ex_Py_Variables_1_Hint2 ;
+    its:hasOptions "[\"int\", \"float\", \"str\", \"bool\"]"^^xsd:string ;
+    its:hasPrompt "What is the type of the value produced by `3 / 1` in Python 3?"^^xsd:string ;
+    its:targetsBloomLevel its:Remember .
+
+its:Ex_Py_Variables_2 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Variables and data types – 2"^^xsd:string ;
+    its:addressesMisconception its:MC_Syntax ;
+    its:assessesConcept its:Py_Variables ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Py_Variables_2_Hint1,
+        its:Ex_Py_Variables_2_Hint2 ;
+    its:hasPrompt "Create a variable `name` holding the string 'Python', a variable `version` holding the float 3.12, and a variable `is_fun` holding the boolean True."^^xsd:string ;
+    its:hasSolutionCode """name = 'Python'
+version = 3.12
+is_fun = True"""^^xsd:string ;
+    its:hasStarterCode "# your code here"^^xsd:string ;
+    its:hasTestCode """assert name == 'Python', "name should be 'Python'"
+assert isinstance(version, float) and abs(version - 3.12) < 1e-9, "version should be the float 3.12"
+assert is_fun is True, "is_fun should be True\""""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_Classification_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Classification (logistic regression, k-NN) – 1"^^xsd:string ;
+    its:assessesConcept its:Sk_Classification ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_Classification_1_Hint1,
+        its:Ex_Sk_Classification_1_Hint2 ;
+    its:hasPrompt "Train a LogisticRegression (max_iter=1000) `clf` on the breast-cancer training data and store the test accuracy in `acc`."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
+clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+acc = clf.score(X_test, y_test)"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)"""^^xsd:string ;
+    its:hasTestCode "assert acc > 0.9, acc"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_Clustering_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Clustering with k-means – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NotFitted ;
+    its:assessesConcept its:Sk_Clustering ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_Clustering_1_Hint1,
+        its:Ex_Sk_Clustering_1_Hint2 ;
+    its:hasPrompt "Cluster X into 3 groups with KMeans(n_clusters=3, n_init=10, random_state=0). Store the model in `km` and the cluster label of each sample in `labels`."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+X, _ = make_blobs(n_samples=150, centers=3, random_state=0)
+km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
+labels = km.labels_"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+X, _ = make_blobs(n_samples=150, centers=3, random_state=0)"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert len(labels) == 150 and len(np.unique(labels)) == 3
+assert km.cluster_centers_.shape == (3, 2)"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_CrossValidation_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Cross-validation – 1"^^xsd:string ;
+    its:assessesConcept its:Sk_CrossValidation ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Sk_CrossValidation_1_Hint1 ;
+    its:hasPrompt "Use 5-fold cross_val_score to evaluate a DecisionTreeClassifier(max_depth=3, random_state=0) on iris. Store the array of scores in `scores` and their mean in `mean_score`."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import cross_val_score
+X, y = load_iris(return_X_y=True)
+scores = cross_val_score(DecisionTreeClassifier(max_depth=3, random_state=0), X, y, cv=5)
+mean_score = scores.mean()"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import cross_val_score
+X, y = load_iris(return_X_y=True)"""^^xsd:string ;
+    its:hasTestCode """assert len(scores) == 5
+assert abs(mean_score - scores.mean()) < 1e-12 and mean_score > 0.9"""^^xsd:string ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Ex_Sk_Encoding_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Encoding categorical features – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_StringFeatures ;
+    its:assessesConcept its:Sk_Encoding ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_Encoding_1_Hint1 ;
+    its:hasPrompt "One-hot encode the 'city' column of `df` using pd.get_dummies and store the resulting DataFrame (with the original numeric column kept) in `encoded`."^^xsd:string ;
+    its:hasSolutionCode """import pandas as pd
+df = pd.DataFrame({'city': ['KTM', 'PKR', 'KTM', 'BRT'], 'rooms': [2, 3, 1, 4]})
+encoded = pd.get_dummies(df, columns=['city'])"""^^xsd:string ;
+    its:hasStarterCode """import pandas as pd
+df = pd.DataFrame({'city': ['KTM', 'PKR', 'KTM', 'BRT'], 'rooms': [2, 3, 1, 4]})"""^^xsd:string ;
+    its:hasTestCode """assert 'city' not in encoded.columns
+assert {'rooms', 'city_KTM', 'city_PKR', 'city_BRT'} <= set(encoded.columns), list(encoded.columns)
+assert encoded.shape == (4, 4)"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_GridSearch_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Hyperparameter tuning – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NotFitted ;
+    its:assessesConcept its:Sk_GridSearch ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Sk_GridSearch_1_Hint1,
+        its:Ex_Sk_GridSearch_1_Hint2 ;
+    its:hasPrompt "Tune `n_neighbors` in [1, 3, 5, 7, 9] for the given pipeline using GridSearchCV with cv=5. Store the fitted search in `gs` and the best value of n_neighbors in `best_k`."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import load_iris
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import GridSearchCV
+X, y = load_iris(return_X_y=True)
+pipe = make_pipeline(StandardScaler(), KNeighborsClassifier())
+gs = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7, 9]}, cv=5).fit(X, y)
+best_k = gs.best_params_['kneighborsclassifier__n_neighbors']"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import load_iris
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import GridSearchCV
+X, y = load_iris(return_X_y=True)
+pipe = make_pipeline(StandardScaler(), KNeighborsClassifier())"""^^xsd:string ;
+    its:hasTestCode """assert hasattr(gs, 'best_params_'), 'fit the GridSearchCV'
+assert best_k in [1, 3, 5, 7, 9]
+assert best_k == gs.best_params_['kneighborsclassifier__n_neighbors']"""^^xsd:string ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Ex_Sk_LinearRegression_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Linear regression – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_NotFitted ;
+    its:assessesConcept its:Sk_LinearRegression ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_LinearRegression_1_Hint1,
+        its:Ex_Sk_LinearRegression_1_Hint2 ;
+    its:hasPrompt "Fit a LinearRegression `lr` on (X_train, y_train) and store the test R² in `r2`, and the learned slope for the first feature in `slope`."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+rng = np.random.default_rng(0)
+X = rng.uniform(0, 10, size=(200, 1))
+y = 3 * X[:, 0] + 4 + rng.normal(0, 1, 200)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
+lr = LinearRegression().fit(X_train, y_train)
+r2 = lr.score(X_test, y_test)
+slope = lr.coef_[0]"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+rng = np.random.default_rng(0)
+X = rng.uniform(0, 10, size=(200, 1))
+y = 3 * X[:, 0] + 4 + rng.normal(0, 1, 200)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)"""^^xsd:string ;
+    its:hasTestCode """assert r2 > 0.95, r2
+assert abs(slope - 3) < 0.2, slope"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_Metrics_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Model evaluation metrics – 1"^^xsd:string ;
+    its:assessesConcept its:Sk_Metrics ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Sk_Metrics_1_Hint1 ;
+    its:hasPrompt "Given true labels and predictions, compute `cm` (confusion matrix), `prec` (precision) and `rec` (recall)."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.metrics import confusion_matrix, precision_score, recall_score
+y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+y_pred = [1, 0, 0, 1, 0, 1, 1, 0]
+cm = confusion_matrix(y_true, y_pred)
+prec = precision_score(y_true, y_pred)
+rec = recall_score(y_true, y_pred)"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.metrics import confusion_matrix, precision_score, recall_score
+y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+y_pred = [1, 0, 0, 1, 0, 1, 1, 0]"""^^xsd:string ;
+    its:hasTestCode """assert cm.tolist() == [[3, 1], [1, 3]], cm
+assert abs(prec - 0.75) < 1e-9 and abs(rec - 0.75) < 1e-9"""^^xsd:string ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Ex_Sk_Metrics_2 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "Model evaluation metrics – 2"^^xsd:string ;
+    its:assessesConcept its:Sk_Metrics ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Sk_Metrics_2_Hint1 ;
+    its:hasOptions "[\"Accuracy\", \"Recall for the fraud class\", \"R\\u00b2\", \"Mean squared error\"]"^^xsd:string ;
+    its:hasPrompt "A fraud dataset has 1% fraud cases. A model that always predicts 'not fraud' gets 99% accuracy. Which metric best exposes how useless it is?"^^xsd:string ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Ex_Sk_Pipeline_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Pipelines – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_DataLeakage ;
+    its:assessesConcept its:Sk_Pipeline ;
+    its:hasDifficulty its:Advanced ;
+    its:hasHint its:Ex_Sk_Pipeline_1_Hint1,
+        its:Ex_Sk_Pipeline_1_Hint2 ;
+    its:hasPrompt "Build `pipe`: a Pipeline that standard-scales features then applies KNeighborsClassifier(n_neighbors=5). Fit it on the training data and store the test accuracy in `acc`."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+X, y = load_wine(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0, stratify=y)
+pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)).fit(X_train, y_train)
+acc = pipe.score(X_test, y_test)"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import load_wine
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+X, y = load_wine(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0, stratify=y)"""^^xsd:string ;
+    its:hasTestCode """from sklearn.pipeline import Pipeline
+assert isinstance(pipe, Pipeline)
+assert len(pipe.steps) == 2
+assert acc > 0.9, acc"""^^xsd:string ;
+    its:targetsBloomLevel its:Create .
+
+its:Ex_Sk_Preprocessing_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Feature scaling – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_DataLeakage,
+        its:MC_NotFitted ;
+    its:assessesConcept its:Sk_Preprocessing ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_Preprocessing_1_Hint1,
+        its:Ex_Sk_Preprocessing_1_Hint2 ;
+    its:hasPrompt "Scale the features with StandardScaler WITHOUT data leakage: fit on X_train only, then create `X_train_s` and `X_test_s`. Keep the fitted scaler in `scaler`."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+from sklearn.preprocessing import StandardScaler
+rng = np.random.default_rng(0)
+X_train = rng.normal(5, 2, size=(80, 3))
+X_test = rng.normal(5, 2, size=(20, 3)) + 100
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+from sklearn.preprocessing import StandardScaler
+rng = np.random.default_rng(0)
+X_train = rng.normal(5, 2, size=(80, 3))
+X_test = rng.normal(5, 2, size=(20, 3)) + 100"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert np.allclose(X_train_s.mean(axis=0), 0, atol=1e-9)
+assert np.allclose(scaler.mean_, X_train.mean(axis=0)), 'data leakage: scaler fitted on test or full data'
+assert X_test_s.mean() > 10, 'data leakage: test set should be transformed with the TRAIN statistics'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_TrainTestSplit_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Train/test split – 1"^^xsd:string ;
+    its:assessesConcept its:Sk_TrainTestSplit ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Sk_TrainTestSplit_1_Hint1,
+        its:Ex_Sk_TrainTestSplit_1_Hint2 ;
+    its:hasPrompt "Split X and y into 80% train and 20% test with random_state=42, stratified by y. Name the outputs X_train, X_test, y_train, y_test."^^xsd:string ;
+    its:hasSolutionCode """from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)"""^^xsd:string ;
+    its:hasStarterCode """from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert X_train.shape == (120, 4) and X_test.shape == (30, 4)
+assert np.bincount(y_test).tolist() == [10, 10, 10], 'use stratify=y'"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_Trees_1 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "Decision trees and random forests – 1"^^xsd:string ;
+    its:assessesConcept its:Sk_Trees ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasHint its:Ex_Sk_Trees_1_Hint1,
+        its:Ex_Sk_Trees_1_Hint2 ;
+    its:hasPrompt "Fit a RandomForestClassifier (n_estimators=100, random_state=0) `rf` on the iris data and store the index of the most important feature in `top_feature`."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+X, y = load_iris(return_X_y=True)
+rf = RandomForestClassifier(n_estimators=100, random_state=0).fit(X, y)
+top_feature = int(np.argmax(rf.feature_importances_))"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+X, y = load_iris(return_X_y=True)"""^^xsd:string ;
+    its:hasTestCode """import numpy as np
+assert top_feature in (2, 3), top_feature
+assert int(top_feature) == int(np.argmax(rf.feature_importances_))"""^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:Ex_Sk_Workflow_1 a its:MultipleChoiceQuestion,
+        owl:NamedIndividual ;
+    rdfs:label "The ML workflow and estimator API – 1"^^xsd:string ;
+    its:addressesMisconception its:MC_1DFeatures ;
+    its:assessesConcept its:Sk_Workflow ;
+    its:correctOptionIndex 1 ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Sk_Workflow_1_Hint1 ;
+    its:hasOptions "[\"(n_features,)\", \"(n_samples, n_features)\", \"(n_features, n_samples)\", \"Any shape\"]"^^xsd:string ;
+    its:hasPrompt "What shape must the feature matrix X have for scikit-learn estimators?"^^xsd:string ;
+    its:targetsBloomLevel its:Understand .
+
+its:Ex_Sk_Workflow_2 a its:CodingExercise,
+        owl:NamedIndividual ;
+    rdfs:label "The ML workflow and estimator API – 2"^^xsd:string ;
+    its:addressesMisconception its:MC_1DFeatures,
+        its:MC_NotFitted ;
+    its:assessesConcept its:Sk_Workflow ;
+    its:hasDifficulty its:Beginner ;
+    its:hasHint its:Ex_Sk_Workflow_2_Hint1,
+        its:Ex_Sk_Workflow_2_Hint2 ;
+    its:hasPrompt "Fit a LinearRegression `model` that predicts `y` from the single feature `x`, then store the prediction for x = 10 in `pred` (a float)."^^xsd:string ;
+    its:hasSolutionCode """import numpy as np
+from sklearn.linear_model import LinearRegression
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([3, 5, 7, 9, 11])
+model = LinearRegression().fit(x.reshape(-1, 1), y)
+pred = model.predict([[10]])[0]"""^^xsd:string ;
+    its:hasStarterCode """import numpy as np
+from sklearn.linear_model import LinearRegression
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([3, 5, 7, 9, 11])"""^^xsd:string ;
+    its:hasTestCode "assert abs(float(pred) - 21) < 1e-6, pred"^^xsd:string ;
+    its:targetsBloomLevel its:Apply .
+
+its:FoundationalConcept a owl:Class ;
+    rdfs:comment "Defined class: a concept that is a prerequisite of some other concept."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:onProperty its:isPrerequisiteOf ;
+                        owl:someValuesFrom its:Concept ] ) ] .
+
+its:IntermediateConcept a owl:Class ;
+    rdfs:comment "Defined class: concepts of Intermediate difficulty."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:Intermediate ;
+                        owl:onProperty its:hasDifficulty ] ) ] .
+
+its:MC_NaNInModel a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Passing NaN values to a model"^^xsd:string ;
+    its:errorPattern "Input (X )?contains NaN|Input contains infinity"^^xsd:string ;
+    its:hasDescription "Most estimators cannot handle missing values. Impute (SimpleImputer/fillna) or drop them first."^^xsd:string ;
+    its:remediatedBy its:Pd_MissingData,
+        its:Sk_Preprocessing .
+
+its:MC_TypeMixing a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Mixing incompatible types"^^xsd:string ;
+    its:errorPattern "TypeError: (can only concatenate|unsupported operand|must be str|'<' not supported)"^^xsd:string ;
+    its:hasDescription "Python does not convert types implicitly. Convert explicitly with str(), int() or float()."^^xsd:string ;
+    its:remediatedBy its:Py_Strings,
+        its:Py_Variables .
+
+its:PandasDependentConcept a owl:Class ;
+    rdfs:comment "Defined class: concepts that (transitively) depend on a pandas concept."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:onProperty its:dependsOn ;
+                        owl:someValuesFrom its:PandasConcept ] ) ] .
+
+its:addressesMisconception a owl:ObjectProperty ;
+    rdfs:comment "Misconceptions this exercise is designed to surface."^^xsd:string ;
+    rdfs:domain its:Exercise ;
+    rdfs:range its:Misconception .
+
+its:correctOptionIndex a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:MultipleChoiceQuestion ;
+    rdfs:range xsd:integer .
+
+its:documentationURL a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Library ;
+    rdfs:range xsd:string .
+
+its:errorPattern a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Regular expression matched against grader error output."^^xsd:string ;
+    rdfs:domain its:Misconception ;
+    rdfs:range xsd:string .
+
+its:estimatedMinutes a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Concept ;
+    rdfs:range xsd:integer .
+
+its:exhibitsMisconception a owl:ObjectProperty ;
+    rdfs:domain its:Learner ;
+    rdfs:range its:Misconception .
+
+its:hasDescription a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( its:Concept its:Misconception ) ] ;
+    rdfs:range xsd:string .
+
+its:hasExampleCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Concept ;
+    rdfs:range xsd:string .
+
+its:hasExplanation a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Mini-lesson text shown before practice."^^xsd:string ;
+    rdfs:domain its:Concept ;
+    rdfs:range xsd:string .
+
+its:hasHint a owl:ObjectProperty ;
+    rdfs:domain its:Exercise ;
+    rdfs:range its:Hint .
+
+its:hasHintText a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Hint ;
+    rdfs:range xsd:string .
+
+its:hasMastered a owl:ObjectProperty ;
+    rdfs:domain its:Learner ;
+    rdfs:range its:Concept .
+
+its:hasOptions a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "JSON array of option strings."^^xsd:string ;
+    rdfs:domain its:MultipleChoiceQuestion ;
+    rdfs:range xsd:string .
+
+its:hasPrompt a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Exercise ;
+    rdfs:range xsd:string .
+
+its:hasSolutionCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Exercise ;
+    rdfs:range xsd:string .
+
+its:hasStarterCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:CodingExercise ;
+    rdfs:range xsd:string .
+
+its:hintOrder a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Hint ;
+    rdfs:range xsd:integer .
+
+its:importStatement a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Library ;
+    rdfs:range xsd:string .
+
+its:isLearning a owl:ObjectProperty ;
+    rdfs:domain its:Learner ;
+    rdfs:range its:Concept .
+
+its:levelValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( its:DifficultyLevel its:BloomLevel ) ] ;
+    rdfs:range xsd:integer .
+
+its:libraryDependsOn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain its:Library ;
+    rdfs:range its:Library .
+
+its:libraryVersion a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain its:Library ;
+    rdfs:range xsd:string .
+
+its:masteryThreshold a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "P(known) above which the concept counts as mastered."^^xsd:string ;
+    rdfs:domain its:Concept ;
+    rdfs:range xsd:decimal .
+
+its:relatedTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:comment "Non-prerequisite association (e.g. NumPy masking <-> pandas filtering)."^^xsd:string ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Concept .
+
+its:targetsBloomLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:range its:BloomLevel .
+
+its:Ex_Np_Aggregation_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "axis=0 aggregates down the rows (one value per column)."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Aggregation_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use .sum(axis=1) then .argmax()."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Aggregation_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "axis=0 is collapsed."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Aggregation_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "One mean per column remains."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_ArrayCreation_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np.arange's stop value is exclusive."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_ArrayCreation_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np.zeros takes a shape tuple: (3, 4)."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Attributes_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "size is the total number of elements."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Attributes_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Multiply the dimensions: 4*5*2."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_BooleanMask_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Combine conditions with & and wrap each in parentheses."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_BooleanMask_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np.where(cond, value_if_true, original)."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Broadcasting_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "X.mean(axis=0) has shape (n_features,), which broadcasts across rows."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Broadcasting_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Return (X - mean) / std."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Broadcasting_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Compare shapes from the right-most dimension."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Broadcasting_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "(4,3) vs (4,): the last dims are 3 and 4."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Indexing_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "m[:, j] selects column j for all rows."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Indexing_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Remember indices start at 0, so the 2nd column is index 1."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_LinearAlgebra_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Write the coefficients as a 2x2 matrix A and the right-hand side as b."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_LinearAlgebra_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "sol = np.linalg.solve(A, b)."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Random_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "rng.integers(low, high, size) excludes high."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Random_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use rng.integers(1, 7, size=1000)."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Reshape_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use -1 for the dimension NumPy should infer."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Reshape_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np.vstack takes a list of arrays."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Np_Vectorization_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Arithmetic on arrays is element-wise."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Np_Vectorization_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Just write the formula with c and return it."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Apply_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "df['score'].apply(lambda s: ...) works element by element."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Apply_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "String methods are under .str, e.g. .str.len()."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_DataFrame_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Pass a dict of lists to pd.DataFrame."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_DataFrame_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "df.shape[0] is the number of rows."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Filtering_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Build two boolean conditions."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Filtering_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Combine with & and wrap each condition in parentheses."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_GroupBy_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "df.groupby('dept').agg(new_name=('column', 'func'), ...)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_GroupBy_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use 'mean' and 'count' (or 'size')."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Merge_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Which join keeps all rows of the left table?"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Merge_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "pd.merge(students, marks, on='sid', how='left')."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_MissingData_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "fillna returns a new Series: assign it back to df['age']."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_MissingData_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "dropna(subset=['city']) only checks that column."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Pivot_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "pd.pivot_table(data, index=..., columns=..., values=..., aggfunc=...)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Pivot_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "aggfunc='sum' for totals."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_ReadData_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "io.StringIO(text) makes a string behave like a file."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_ReadData_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use index_col='id'."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Selection_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText ".iloc is position-based, .loc is label-based."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Selection_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "df.loc['b', 'score'] gives a single value."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Selection_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText ".loc slicing is label-based."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Selection_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText ".loc includes the end label, so rows 2, 3, 4, 5."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Series_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "pd.Series(dict) uses the keys as the index."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Series_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText ".idxmax() returns the index label of the maximum."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Pd_Sorting_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "sort_values('score', ascending=False)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Pd_Sorting_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Then .head(2), or use df.nlargest(2, 'score')."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Plt_BarHist_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "ax.hist(data, bins=...)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_BarHist_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "You want the shape of a distribution of one numeric variable."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Basics_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "fig, ax = plt.subplots()"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Basics_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "ax.plot(x, y)"^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Plt_Customize_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "ax.plot(x, y, color='red', linestyle='--', marker='o')"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Customize_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "fig.savefig(out_path)"^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Plt_Labels_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Pass label='sin' to ax.plot."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Labels_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "ax.legend() must be called AFTER plotting."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Plt_PandasPlot_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "First compute df.groupby('dept')['score'].mean()."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_PandasPlot_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Series.plot(kind='bar') returns an Axes."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Plt_Scatter_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "ax.scatter(x, y)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Subplots_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "fig, axes = plt.subplots(1, 2)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Plt_Subplots_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "axes[0] is the left Axes, axes[1] the right."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Comprehensions_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "range(1, 16) includes 15."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Comprehensions_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Add `if x % 2 == 1` at the end of the comprehension."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Conditionals_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Check the highest threshold first."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Conditionals_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use elif so only one branch runs."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Dicts_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Loop over text.lower().split()."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Dicts_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "counts.get(w, 0) returns 0 for unseen words."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Exceptions_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Dividing by zero raises ZeroDivisionError."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Exceptions_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Catch that specific exception and return None."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_FileIO_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use `with open(path, 'w') as f:`."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_FileIO_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Add '\\n' after each line when writing."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Functions_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Compute max(values) once."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Functions_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Remember to return the list, not print it."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Lambda_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "key=lambda s: s[1] sorts by the second element."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Lambda_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "reverse=True gives descending order."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Lists_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Slicing nums[a:b] includes a and excludes b."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Lists_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Negative index -1 is the last element."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Loops_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "A number n is even when n % 2 == 0."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Loops_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Initialise a counter to 0 before the loop and return it after."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Loops_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "List the values: start at 2, add 3, stop before 10."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Loops_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "The values are 2, 5, 8."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Modules_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np is an alias."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Modules_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "`import X as Y` creates an alias Y."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_OOP_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Store attributes on self in __init__."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_OOP_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use `raise ValueError('...')` inside withdraw."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Operators_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "// is floor division."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Operators_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "% gives the remainder."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Strings_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "str.split() with no arguments splits on any whitespace and drops empty pieces."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Strings_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Take word[0] of each word, then ''.join(...) them and call .upper()."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_TuplesSets_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Convert each list to a set."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_TuplesSets_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "& is set intersection; sorted() returns a list."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Variables_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "The / operator is 'true division'."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Variables_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "True division always produces a float, even if the result is whole."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Py_Variables_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Strings go inside quotes."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Py_Variables_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Booleans are written True / False with a capital letter."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Classification_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Classification_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "clf.score(X_test, y_test) is accuracy."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Clustering_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "KMeans(...).fit(X)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Clustering_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use km.labels_ (or km.fit_predict(X))."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_CrossValidation_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "cross_val_score(model, X, y, cv=5)"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Encoding_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "pd.get_dummies(df, columns=['city'])"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_GridSearch_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Pipeline parameter names are <stepname>__<param>."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_GridSearch_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "make_pipeline names steps by lower-cased class name: 'kneighborsclassifier'."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_LinearRegression_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "lr.score(X_test, y_test) returns R²."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_LinearRegression_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "lr.coef_ is an array of slopes."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Metrics_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Metric functions take (y_true, y_pred) in that order."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Metrics_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "How many fraud cases does it actually find?"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Pipeline_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))"^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Pipeline_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "A pipeline has .fit and .score like any estimator."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Preprocessing_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use fit_transform on the training set."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Preprocessing_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Use only transform (not fit) on the test set."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_TrainTestSplit_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "The order of outputs is X_train, X_test, y_train, y_test."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_TrainTestSplit_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "Pass test_size=0.2, random_state=42, stratify=y."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Trees_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "rf.feature_importances_ holds one value per feature."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Trees_1_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "np.argmax gives the index of the largest."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:Ex_Sk_Workflow_1_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "One row per sample."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Workflow_2_Hint1 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "X must be 2-D: x.reshape(-1, 1)."^^xsd:string ;
+    its:hintOrder 1 .
+
+its:Ex_Sk_Workflow_2_Hint2 a its:Hint,
+        owl:NamedIndividual ;
+    its:hasHintText "predict also expects 2-D input: [[10]]."^^xsd:string ;
+    its:hintOrder 2 .
+
+its:MC_StringFeatures a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Passing text categories to a numeric model"^^xsd:string ;
+    its:errorPattern "could not convert string to float|not compatible with arrays of bytes/strings"^^xsd:string ;
+    its:hasDescription "Encode categorical columns (OneHotEncoder / pd.get_dummies) before fitting."^^xsd:string ;
+    its:remediatedBy its:Sk_Encoding .
+
+its:MC_Syntax a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Syntax error"^^xsd:string ;
+    its:errorPattern "SyntaxError"^^xsd:string ;
+    its:hasDescription "Check for missing colons, unmatched brackets/quotes, or = used instead of ==."^^xsd:string ;
+    its:remediatedBy its:Py_Variables .
+
+its:Np_Random a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Random numbers"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "Reproducible random sampling with np.random.default_rng."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """rng = np.random.default_rng(42)
+sample = rng.normal(loc=0, scale=1, size=5)"""^^xsd:string ;
+    its:hasExplanation """rng = np.random.default_rng(seed) creates a generator. Use rng.integers, rng.random,
+rng.normal, rng.choice. A fixed seed makes results reproducible."""^^xsd:string ;
+    its:hasPrerequisite its:Np_ArrayCreation ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Merge a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Merging and joining"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "pd.merge with inner, left, right and outer joins; pd.concat."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode "pd.merge(students, grades, on=\"student_id\", how=\"left\")"^^xsd:string ;
+    its:hasExplanation """pd.merge(left, right, on="key", how="inner"|"left"|"right"|"outer") combines tables like SQL.
+pd.concat([df1, df2]) stacks them vertically (axis=0) or side by side (axis=1)."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_Selection ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Pivot a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Pivot tables and reshaping"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "pivot_table, melt and crosstab."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode "pd.pivot_table(sales, index=\"region\", columns=\"year\", values=\"revenue\", aggfunc=\"sum\")"^^xsd:string ;
+    its:hasExplanation """pd.pivot_table(df, index="row_key", columns="col_key", values="v", aggfunc="mean") reshapes
+long data to wide. df.melt() goes the other way. pd.crosstab counts combinations."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_GroupBy ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Pd_ReadData a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Reading and writing data (CSV)"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "pd.read_csv, to_csv and common options."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """df.to_csv("scores.csv", index=False)
+df2 = pd.read_csv("scores.csv")"""^^xsd:string ;
+    its:hasExplanation """pd.read_csv(path) loads a CSV into a DataFrame (useful args: sep, usecols, index_col, parse_dates).
+df.to_csv(path, index=False) writes one. There are also read_excel, read_json, read_sql."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_DataFrame,
+        its:Py_FileIO ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Sorting a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Sorting and ranking"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "sort_values, sort_index, nlargest, rank."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode "df.sort_values([\"dept\", \"score\"], ascending=[True, False])"^^xsd:string ;
+    its:hasExplanation """df.sort_values("score", ascending=False) sorts rows. Sort by several columns with a list.
+df.nlargest(3, "score") is a shortcut for the top-n rows."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_DataFrame ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_Customize a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Styling and saving figures"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Colours, line styles, markers, limits, styles and savefig."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode "fig.savefig(\"figure.png\", dpi=150, bbox_inches=\"tight\")"^^xsd:string ;
+    its:hasExplanation """ax.plot(x, y, color="tab:red", linestyle="--", marker="o"). ax.set_xlim/ylim set ranges.
+plt.style.use("ggplot") changes the theme. fig.savefig("plot.png", dpi=150, bbox_inches="tight")."""^^xsd:string ;
+    its:hasPrerequisite its:Plt_Labels ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_Scatter a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Scatter plots"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "Visualising the relationship between two variables."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode "ax.scatter(df[\"hours\"], df[\"score\"], alpha=0.7)"^^xsd:string ;
+    its:hasExplanation """ax.scatter(x, y, c=values, s=sizes, alpha=0.7) draws points. Colour by a third variable with c=
+and add plt.colorbar(...) for a scale."""^^xsd:string ;
+    its:hasPrerequisite its:Plt_Labels ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Sk_Clustering,
+        its:Sk_LinearRegression ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Comprehensions a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "List and dict comprehensions"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Concise construction of lists, dicts and sets with optional filters."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """squares = [x**2 for x in range(6) if x % 2 == 0]   # [0, 4, 16]
+lengths = {w: len(w) for w in ["numpy", "pandas"]}"""^^xsd:string ;
+    its:hasExplanation """[expr for x in iterable if condition] builds a list in one expression.
+{k: v for k, v in pairs} builds a dict. They are usually faster and clearer than append loops."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Dicts,
+        its:Py_Loops ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_TuplesSets a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Tuples and sets"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Immutable tuples, unpacking, and sets for unique membership."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """point = (3, 4)
+x, y = point                  # tuple unpacking
+tags = {"ml", "python", "ml"}
+print(tags)                   # {'ml', 'python'}"""^^xsd:string ;
+    its:hasExplanation """Tuples are immutable sequences, often used for fixed records and multiple return values.
+Sets store unique, unordered items and support union (|), intersection (&) and difference (-)."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Lists ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Understand .
+
+its:Sk_GridSearch a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Hyperparameter tuning"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "GridSearchCV and RandomizedSearchCV."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """from sklearn.model_selection import GridSearchCV
+gs = GridSearchCV(pipe, {"logisticregression__C": [0.1, 1, 10]}, cv=5).fit(X, y)
+print(gs.best_params_)"""^^xsd:string ;
+    its:hasExplanation """GridSearchCV(estimator, param_grid, cv=5) tries every parameter combination with cross-validation.
+For pipelines, name parameters step__param (e.g. "model__C"). Read best_params_ and best_score_."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Pipeline ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Sk_Trees a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Decision trees and random forests"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Tree-based models, max_depth and feature_importances_."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """from sklearn.ensemble import RandomForestClassifier
+rf = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_tr, y_tr)"""^^xsd:string ;
+    its:hasExplanation """DecisionTreeClassifier splits features into rules; limit max_depth to avoid overfitting.
+RandomForestClassifier averages many trees for better accuracy. feature_importances_ ranks features.
+Trees do not need feature scaling."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Classification ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:hasPrerequisite a owl:ObjectProperty ;
+    rdfs:comment "Direct prerequisite: the object must be mastered before the subject."^^xsd:string ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Concept ;
+    rdfs:subPropertyOf its:dependsOn ;
+    owl:inverseOf its:isPrerequisiteOf .
+
+its:hasTestCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:comment "Python assert statements appended to the learner code."^^xsd:string ;
+    rdfs:domain its:CodingExercise ;
+    rdfs:range xsd:string .
+
+its:isAssessedBy a owl:ObjectProperty ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Exercise ;
+    owl:inverseOf its:assessesConcept .
+
+its:remediatedBy a owl:ObjectProperty ;
+    rdfs:comment "Concept(s) to review when the misconception is detected."^^xsd:string ;
+    rdfs:domain its:Misconception ;
+    rdfs:range its:Concept .
+
+its:MC_1DFeatures a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Passing a 1-D array as X"^^xsd:string ;
+    its:errorPattern "Expected 2D array, got 1D array|Reshape your data"^^xsd:string ;
+    its:hasDescription "scikit-learn expects X with shape (n_samples, n_features). Use X.reshape(-1, 1) or df[['col']] (double brackets)."^^xsd:string ;
+    its:remediatedBy its:Np_Reshape,
+        its:Sk_Workflow .
+
+its:MC_AndOrArrays a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Using and/or with arrays or Series"^^xsd:string ;
+    its:errorPattern "truth value of an? (array|Series|DataFrame).*is ambiguous"^^xsd:string ;
+    its:hasDescription "Use & and | (with parentheses around each condition) for element-wise logic, not 'and'/'or'."^^xsd:string ;
+    its:remediatedBy its:Np_BooleanMask,
+        its:Pd_Filtering .
+
+its:MC_AttributeMisuse a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Calling a method or attribute that does not exist"^^xsd:string ;
+    its:errorPattern "AttributeError: '(\\w+)' object has no attribute"^^xsd:string ;
+    its:hasDescription "The object does not have that attribute. Check its type with type(x) and read the docs (e.g. lists have no .shape)."^^xsd:string ;
+    its:remediatedBy its:Np_Attributes,
+        its:Py_OOP .
+
+its:MC_DataLeakage a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Fitting preprocessing on the test set (data leakage)"^^xsd:string ;
+    its:errorPattern "(data leakage|scaler fitted on test|fit on the full dataset)"^^xsd:string ;
+    its:hasDescription "Fit scalers/encoders on training data only, then .transform() the test set, or use a Pipeline."^^xsd:string ;
+    its:remediatedBy its:Sk_Pipeline,
+        its:Sk_Preprocessing .
+
+its:MC_IndentScope a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Indentation / block structure error"^^xsd:string ;
+    its:errorPattern "IndentationError|TabError|expected an indented block"^^xsd:string ;
+    its:hasDescription "Python uses indentation to define blocks. Use 4 spaces consistently after a line ending with ':'."^^xsd:string ;
+    its:remediatedBy its:Py_Conditionals,
+        its:Py_Loops .
+
+its:MC_InplaceAssumption a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Assuming pandas methods modify in place"^^xsd:string ;
+    its:errorPattern "(still contains NaN|not modified in place|NaN values remain)"^^xsd:string ;
+    its:hasDescription "Most pandas methods (fillna, dropna, sort_values, rename) return a new object. Assign the result: df = df.dropna()."^^xsd:string ;
+    its:remediatedBy its:Pd_MissingData .
+
+its:MC_LocIloc a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Confusing .loc and .iloc"^^xsd:string ;
+    its:errorPattern "(Location based indexing can only have|Cannot index by location index with a non-integer key|iloc cannot enlarge|cannot do positional indexing)"^^xsd:string ;
+    its:hasDescription ".loc uses labels (inclusive slice end); .iloc uses integer positions (exclusive slice end)."^^xsd:string ;
+    its:remediatedBy its:Pd_Selection .
+
+its:MC_UndefinedName a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Using a name before defining or importing it"^^xsd:string ;
+    its:errorPattern "NameError: name '(\\w+)' is not defined"^^xsd:string ;
+    its:hasDescription "The variable or module was not defined. Did you forget an import (e.g. import numpy as np) or misspell a name?"^^xsd:string ;
+    its:remediatedBy its:Py_Modules,
+        its:Py_Variables .
+
+its:Np_Vectorization a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Vectorized operations and ufuncs"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Element-wise arithmetic and universal functions without Python loops."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """prices = np.array([10.0, 20.0, 30.0])
+with_tax = prices * 1.13
+print(np.round(with_tax, 2))"""^^xsd:string ;
+    its:hasExplanation """Arithmetic on arrays is element-wise: a * 2, a + b, np.sqrt(a), np.exp(a).
+Vectorized code is much faster than Python loops because the loop runs in compiled C."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Indexing ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_BarHist a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Bar charts and histograms"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Comparing categories (bar) and showing distributions (hist)."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """ax.bar(["A", "B", "C"], [5, 3, 7])
+ax.hist(rng.normal(size=500), bins=30)"""^^xsd:string ;
+    its:hasExplanation """ax.bar(categories, heights) compares categories. ax.hist(data, bins=20) shows a distribution
+of a numeric variable. Choose bins thoughtfully."""^^xsd:string ;
+    its:hasPrerequisite its:Plt_Labels ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_PandasPlot a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Plotting from pandas"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "df.plot(kind=...) and combining pandas with Axes."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """ax = df.groupby("dept")["salary"].mean().plot(kind="bar")
+ax.set_ylabel("Mean salary")"""^^xsd:string ;
+    its:hasExplanation """DataFrames and Series have a .plot() method that uses Matplotlib: df.plot(kind="bar", ax=ax).
+It returns an Axes, so you can keep customising with ax.set_title etc."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_GroupBy,
+        its:Plt_Basics ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_Subplots a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Multiple subplots"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Grids of Axes with plt.subplots(nrows, ncols)."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+axes[0].hist(data); axes[1].boxplot(data)
+fig.tight_layout()"""^^xsd:string ;
+    its:hasExplanation """fig, axes = plt.subplots(2, 2, figsize=(8, 6)) returns a 2-D array of Axes; index it like
+axes[0, 1]. fig.tight_layout() avoids overlapping labels."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Indexing,
+        its:Plt_Labels ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Exceptions a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Exception handling"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "try/except/else/finally and raising exceptions."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """def to_int(s):
+    try:
+        return int(s)
+    except ValueError:
+        return None"""^^xsd:string ;
+    its:hasExplanation """Wrap risky code in try and handle specific errors in except (e.g. except ValueError).
+raise signals an error. Avoid bare except: it hides bugs."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Functions ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_FileIO a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "File input/output"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Reading and writing text files with open() and context managers."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """with open("notes.txt", "w") as f:
+    f.write("hello\\n")
+with open("notes.txt") as f:
+    lines = f.read().splitlines()"""^^xsd:string ;
+    its:hasExplanation """Use with open(path, "w") as f: ... so the file is closed automatically.
+Modes: "r" read, "w" write (truncate), "a" append. Read with f.read() or iterate over lines."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Exceptions,
+        its:Py_Strings ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Lambda a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Lambda and higher-order functions"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Anonymous functions with lambda, used with sorted, map and filter."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """students = [("Asha", 88), ("Ben", 74)]
+by_score = sorted(students, key=lambda s: s[1], reverse=True)"""^^xsd:string ;
+    its:hasExplanation """lambda args: expression creates a small anonymous function. Commonly used as the key= argument
+to sorted(), or with map()/filter(), and later with pandas .apply()."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Functions ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Pd_Apply ;
+    its:targetsBloomLevel its:Understand .
+
+its:Sk_Clustering a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Clustering with k-means"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Unsupervised grouping with KMeans; choosing k."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """from sklearn.cluster import KMeans
+km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
+print(km.labels_[:10])"""^^xsd:string ;
+    its:hasExplanation """KMeans(n_clusters=k) groups samples without labels: fit(X) then labels_ or predict(X).
+inertia_ measures within-cluster spread; the elbow method helps choose k."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Preprocessing ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_CrossValidation a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Cross-validation"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "cross_val_score and k-fold validation."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """from sklearn.model_selection import cross_val_score
+scores = cross_val_score(clf, X, y, cv=5)
+print(scores.mean(), scores.std())"""^^xsd:string ;
+    its:hasExplanation """cross_val_score(model, X, y, cv=5) trains and scores the model on 5 different splits, giving a
+more reliable estimate than one train/test split. Report the mean and standard deviation."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Metrics ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:assessesConcept a owl:ObjectProperty ;
+    rdfs:comment "Concept(s) whose mastery is updated when the exercise is attempted."^^xsd:string ;
+    rdfs:domain its:Exercise ;
+    rdfs:range its:Concept ;
+    owl:inverseOf its:isAssessedBy .
+
+its:dependsOn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:comment "Transitive closure of prerequisite relations (inferred by a reasoner)."^^xsd:string ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Concept .
+
+its:isPrerequisiteOf a owl:ObjectProperty ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Concept ;
+    owl:inverseOf its:hasPrerequisite .
+
+its:LearningResource a owl:Class ;
+    rdfs:comment "Any instructional object: explanation, example, exercise or hint."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+its:Np_BooleanMask a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Boolean masking and filtering"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Selecting elements with boolean conditions and np.where."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """a = np.array([-2, 5, 0, 8])
+print(a[(a > 0) & (a < 8)])           # [5]
+print(np.where(a < 0, 0, a))          # [0 5 0 8]"""^^xsd:string ;
+    its:hasExplanation """Comparisons on arrays give boolean arrays. Use them to filter: a[a > 0].
+Combine conditions with & and | (not and/or) and wrap each in parentheses.
+np.where(cond, x, y) picks element-wise."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Indexing,
+        its:Py_Operators ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Pd_Filtering ;
+    its:targetsBloomLevel its:Apply .
+
+its:Np_LinearAlgebra a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Linear algebra"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Matrix multiplication (@), dot products, inverse and solving systems."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """A = np.array([[2., 1.], [1., 3.]])
+b = np.array([3., 5.])
+x = np.linalg.solve(A, b)   # solves A @ x = b"""^^xsd:string ;
+    its:hasExplanation """@ (or np.dot / np.matmul) is matrix multiplication; * is element-wise.
+np.linalg.inv, np.linalg.solve(A, b), np.linalg.norm. Inner dimensions must match: (m,n)@(n,p)."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Broadcasting,
+        its:Np_Reshape ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Apply a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Transforming columns (apply, map, vectorized)"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Creating new columns with vectorized ops, .map and .apply."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """df["passed"] = df["score"].apply(lambda s: s >= 50)
+df["name_upper"] = df["name"].str.upper()"""^^xsd:string ;
+    its:hasExplanation """Prefer vectorized expressions: df["total"] = df["a"] + df["b"].
+For custom logic use df["c"].apply(func) or .map(dict). String methods live under .str."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_Selection,
+        its:Py_Lambda ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_MissingData a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Handling missing data"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Detecting and treating NaN with isna, dropna, fillna."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode "df[\"score\"] = df[\"score\"].fillna(df[\"score\"].mean())"^^xsd:string ;
+    its:hasExplanation """Missing values are NaN (or None/pd.NA). df.isna().sum() counts them per column.
+df.dropna() removes rows with NaN; df.fillna(value) or df["c"].fillna(df["c"].mean()) imputes.
+Most methods return a NEW object: assign the result back."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_Filtering ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Series a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "pandas Series"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Labelled one-dimensional arrays."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """import pandas as pd
+s = pd.Series({"Asha": 88, "Ben": 74})
+print(s["Asha"], s.mean())"""^^xsd:string ;
+    its:hasExplanation """A Series is a 1-D array with an index of labels. Create from a list or dict.
+It supports vectorized maths like NumPy plus label-based access."""^^xsd:string ;
+    its:hasPrerequisite its:Np_ArrayCreation,
+        its:Py_Dicts ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Understand .
+
+its:Plt_Basics a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Line plots with pyplot"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "The Figure/Axes model and basic line plots."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """import matplotlib.pyplot as plt
+x = np.linspace(0, 10, 100)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x))"""^^xsd:string ;
+    its:hasExplanation """fig, ax = plt.subplots() creates a Figure and an Axes. ax.plot(x, y) draws a line.
+The object-oriented (ax.*) interface is recommended over the implicit plt.* state machine."""^^xsd:string ;
+    its:hasPrerequisite its:Np_ArrayCreation ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Conditionals a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Conditionals (if/elif/else)"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Branching with if, elif, else and truthiness."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """score = 72
+if score >= 80:
+    grade = "A"
+elif score >= 65:
+    grade = "B"
+else:
+    grade = "C\""""^^xsd:string ;
+    its:hasExplanation """Indentation defines blocks. Conditions are evaluated top to bottom; the first True branch runs.
+Empty containers, 0, None and "" are falsy."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Operators ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Modules a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Modules and imports"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "import, from-import, aliases and the standard library."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """import math
+from statistics import mean
+print(math.sqrt(16), mean([1, 2, 3]))"""^^xsd:string ;
+    its:hasExplanation """import math; from statistics import mean; import numpy as np (aliasing).
+Third-party packages are installed with pip and imported the same way."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Functions ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Remember .
+
+its:Py_OOP a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Classes and objects"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 40 ;
+    its:hasDescription "Defining classes, __init__, attributes and methods."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+    def average(self):
+        return sum(self.scores) / len(self.scores)"""^^xsd:string ;
+    its:hasExplanation """A class bundles data (attributes) and behaviour (methods). __init__ initialises a new object;
+self refers to the instance. scikit-learn estimators are classes with fit/predict methods."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Dicts,
+        its:Py_Functions ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Sk_Workflow ;
+    its:targetsBloomLevel its:Create .
+
+its:Py_Operators a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Operators and expressions"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Arithmetic, comparison and logical operators, including // and %."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """print(7 / 2)    # 3.5
+print(7 // 2)   # 3
+print(7 % 2)    # 1
+print(2 ** 10)  # 1024
+print(3 > 2 and 2 > 5)  # False"""^^xsd:string ;
+    its:hasExplanation """Arithmetic: + - * / (true division) // (floor division) % (remainder) ** (power).
+Comparison operators (== != < > <= >=) return bool. Logical operators: and, or, not."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Variables ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Understand .
+
+its:Py_Strings a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Strings and f-strings"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "String indexing, slicing, methods and formatted string literals."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """s = "  Data Science  "
+clean = s.strip().lower()        # 'data science'
+words = clean.split()            # ['data', 'science']
+print(f"{len(words)} words")     # 2 words"""^^xsd:string ;
+    its:hasExplanation """Strings are immutable sequences of characters. Index with s[0], slice with s[1:4].
+Useful methods: .upper(), .lower(), .strip(), .split(), .replace(), .join().
+f-strings embed expressions: f"{name} scored {score:.1f}"."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Variables ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_Classification a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Classification (logistic regression, k-NN)"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Predicting categories with LogisticRegression and KNeighborsClassifier."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=1000).fit(X_tr, y_tr)
+print(clf.score(X_te, y_te))"""^^xsd:string ;
+    its:hasExplanation """Classifiers predict a class label. LogisticRegression is a linear classifier that also gives
+probabilities via predict_proba. KNeighborsClassifier votes among the k nearest training points
+(scale your features first!)."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Preprocessing,
+        its:Sk_TrainTestSplit ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_Encoding a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Encoding categorical features"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "OneHotEncoder, OrdinalEncoder and pd.get_dummies."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """from sklearn.preprocessing import OneHotEncoder
+enc = OneHotEncoder(handle_unknown="ignore")
+X_cat = enc.fit_transform(df[["city"]])"""^^xsd:string ;
+    its:hasExplanation """Models need numbers. One-hot encoding turns a category into binary columns (OneHotEncoder or
+pd.get_dummies). Use handle_unknown="ignore" so unseen test categories do not crash."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_Apply,
+        its:Sk_Preprocessing ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_LinearRegression a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Linear regression"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Fitting and interpreting a linear model for a numeric target."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """lr = LinearRegression().fit(X_tr, y_tr)
+print(lr.coef_, lr.intercept_, lr.score(X_te, y_te))"""^^xsd:string ;
+    its:hasExplanation """LinearRegression fits y ≈ w·x + b by least squares. Inspect coef_ and intercept_.
+Evaluate with R² (model.score), mean_squared_error or mean_absolute_error."""^^xsd:string ;
+    its:hasPrerequisite its:Np_LinearAlgebra,
+        its:Sk_TrainTestSplit ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_Metrics a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Model evaluation metrics"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Accuracy, precision, recall, F1, confusion matrix, MSE and R²."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """from sklearn.metrics import confusion_matrix, f1_score
+print(confusion_matrix(y_te, preds), f1_score(y_te, preds))"""^^xsd:string ;
+    its:hasExplanation """Classification: accuracy_score, precision_score, recall_score, f1_score, confusion_matrix.
+Accuracy can mislead on imbalanced data; look at precision/recall.
+Regression: mean_squared_error, mean_absolute_error, r2_score."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Classification,
+        its:Sk_LinearRegression ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Plt_Subplots ;
+    its:targetsBloomLevel its:Evaluate .
+
+its:Sk_Pipeline a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Pipelines"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Chaining preprocessing and model with Pipeline and ColumnTransformer."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """from sklearn.pipeline import make_pipeline
+pipe = make_pipeline(StandardScaler(), LogisticRegression())
+pipe.fit(X_tr, y_tr)"""^^xsd:string ;
+    its:hasExplanation """Pipeline([("scale", StandardScaler()), ("model", LogisticRegression())]) behaves like one estimator,
+so preprocessing is re-fitted inside every CV fold: no leakage. ColumnTransformer applies different
+steps to numeric and categorical columns."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_CrossValidation,
+        its:Sk_Encoding,
+        its:Sk_Preprocessing ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Create .
+
+its:hasDifficulty a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:range its:DifficultyLevel .
+
+its:Create a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Create"^^xsd:string ;
+    its:levelValue 6 .
+
+its:Learner a owl:Class ;
+    rdfs:comment "A student. Learner individuals can be exported from the student model (optional)."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+its:MC_KeyMissing a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Accessing a key or column that does not exist"^^xsd:string ;
+    its:errorPattern "KeyError"^^xsd:string ;
+    its:hasDescription "The key/column name is not present. Check spelling and case, print d.keys() or df.columns, or use .get()."^^xsd:string ;
+    its:remediatedBy its:Pd_Selection,
+        its:Py_Dicts .
+
+its:MC_ShapeMismatch a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Array shape mismatch / broadcasting error"^^xsd:string ;
+    its:errorPattern "operands could not be broadcast|shapes .* not aligned|matmul: Input operand|cannot reshape array"^^xsd:string ;
+    its:hasDescription "Shapes must be compatible: compare dimensions from the right; each pair must be equal or one of them 1. Print .shape to debug."^^xsd:string ;
+    its:remediatedBy its:Np_Broadcasting,
+        its:Np_LinearAlgebra,
+        its:Np_Reshape .
+
+its:Np_Aggregation a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Aggregations and axis"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "sum, mean, std, min, max, argmax along an axis."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """scores = np.array([[80, 90], [70, 60], [95, 85]])
+print(scores.mean(axis=0))   # per-subject mean: [81.67 78.33]
+print(scores.mean(axis=1))   # per-student mean"""^^xsd:string ;
+    its:hasExplanation """Aggregates reduce arrays: a.sum(), a.mean(), a.std(), a.max(), a.argmax().
+axis=0 collapses rows (one result per column); axis=1 collapses columns (one result per row)."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Vectorization ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Pd_GroupBy ;
+    its:targetsBloomLevel its:Apply .
+
+its:Np_Attributes a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Array attributes (shape, dtype, ndim)"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "Inspecting shape, ndim, size and dtype."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """m = np.zeros((3, 4))
+print(m.shape, m.ndim, m.size, m.dtype)   # (3, 4) 2 12 float64"""^^xsd:string ;
+    its:hasExplanation """a.shape is a tuple of dimension sizes, a.ndim the number of dimensions, a.size the number of
+elements and a.dtype the element type. Use astype() to convert dtypes."""^^xsd:string ;
+    its:hasPrerequisite its:Np_ArrayCreation ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Remember .
+
+its:Np_Reshape a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Reshaping and stacking"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "reshape, ravel, transpose, concatenate, vstack, hstack."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """a = np.arange(6)
+b = a.reshape(2, -1)     # shape (2, 3)
+c = np.vstack([b, b])    # shape (4, 3)"""^^xsd:string ;
+    its:hasExplanation """reshape changes shape without changing data (sizes must match; -1 means infer).
+.T transposes. np.concatenate / np.vstack / np.hstack join arrays."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Attributes ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_GroupBy a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "GroupBy and aggregation"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 35 ;
+    its:hasDescription "Split-apply-combine with groupby, agg and named aggregations."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode "df.groupby(\"dept\")[\"salary\"].agg([\"mean\", \"count\"])"^^xsd:string ;
+    its:hasExplanation """df.groupby("key")["value"].mean() computes one statistic per group.
+.agg(["mean", "max"]) or named aggregations agg(avg=("score", "mean")) compute several.
+Use .reset_index() to turn the group keys back into columns."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Aggregation,
+        its:Pd_Filtering ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Plt_PandasPlot ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Sk_TrainTestSplit a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Train/test split"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Holding out data to estimate generalisation."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """from sklearn.model_selection import train_test_split
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)"""^^xsd:string ;
+    its:hasExplanation """train_test_split(X, y, test_size=0.2, random_state=42) splits data. Fit only on the training set
+and evaluate on the test set, otherwise the score is over-optimistic. Use stratify=y for classes."""^^xsd:string ;
+    its:hasPrerequisite its:Sk_Workflow ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:MC_NotFitted a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Predicting before fitting"^^xsd:string ;
+    its:errorPattern "NotFittedError|is not fitted yet"^^xsd:string ;
+    its:hasDescription "Call .fit(X_train, y_train) on an estimator before .predict() or .transform()."^^xsd:string ;
+    its:remediatedBy its:Sk_Workflow .
+
+its:Np_Broadcasting a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Broadcasting"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Rules for operating on arrays of different shapes."^^xsd:string ;
+    its:hasDifficulty its:Advanced ;
+    its:hasExampleCode """X = np.array([[1., 2.], [3., 4.], [5., 6.]])
+X_centered = X - X.mean(axis=0)          # (3,2) - (2,)
+row_norm = X / X.sum(axis=1, keepdims=True)   # (3,2) / (3,1)"""^^xsd:string ;
+    its:hasExplanation """Shapes are compared from the right; two dimensions are compatible if equal or one of them is 1.
+Example: (3, 2) - (2,) works (subtract a row from every row). (3, 2) - (3,) fails; use (3, 1)."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Aggregation ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Analyze .
+
+its:Pd_DataFrame a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Creating DataFrames"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Building DataFrames and inspecting them with head, info, describe, shape."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """df = pd.DataFrame({"name": ["Asha", "Ben"], "score": [88, 74]})
+print(df.shape)          # (2, 2)
+print(df.describe())"""^^xsd:string ;
+    its:hasExplanation """A DataFrame is a table of Series sharing one index. Create from a dict of columns.
+Inspect with df.head(), df.info(), df.describe(), df.shape, df.columns, df.dtypes."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_Series ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Pd_Filtering a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Filtering rows"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Boolean filtering, isin, query and between."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode "top = df[(df[\"score\"] > 70) & (df[\"name\"] != \"Ben\")]"^^xsd:string ;
+    its:hasExplanation """df[df["score"] > 80] keeps matching rows. Combine with & and | and parentheses.
+df["city"].isin(["KTM", "PKR"]) tests membership. df.query("score > 80") is an alternative."""^^xsd:string ;
+    its:hasPrerequisite its:Np_BooleanMask,
+        its:Pd_Selection ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Plt_Labels a its:MatplotlibConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Titles, labels and legends"^^xsd:string ;
+    its:belongsToLibrary its:Matplotlib ;
+    its:estimatedMinutes 15 ;
+    its:hasDescription "Annotating plots: set_title, set_xlabel, set_ylabel, legend."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """ax.plot(x, np.sin(x), label="sin")
+ax.plot(x, np.cos(x), label="cos")
+ax.set_title("Trig functions"); ax.set_xlabel("x"); ax.legend()"""^^xsd:string ;
+    its:hasExplanation """ax.set_title(), ax.set_xlabel(), ax.set_ylabel() label a chart.
+Pass label="..." to each plot call and then call ax.legend()."""^^xsd:string ;
+    its:hasPrerequisite its:Plt_Basics ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Dicts a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Dictionaries"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Key-value mappings: lookup, update, iteration, .get()."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """grades = {"Asha": 88, "Ben": 74}
+grades["Chen"] = 91
+for name, g in grades.items():
+    print(name, g)
+print(grades.get("Dev", 0))   # 0"""^^xsd:string ;
+    its:hasExplanation """A dict maps keys to values: d = {"a": 1}. Look up with d["a"] (KeyError if missing) or
+d.get("a", default). Iterate with d.items(). Keys must be hashable (str, int, tuple...)."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Lists ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Pd_Series ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Loops a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Loops (for/while)"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Iteration with for, while, range, enumerate, break and continue."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """total = 0
+for i, x in enumerate([10, 20, 30]):
+    total += x
+print(total)   # 60"""^^xsd:string ;
+    its:hasExplanation """for iterates over any iterable; range(n) gives 0..n-1. enumerate() yields (index, item).
+while repeats while a condition is True. break exits a loop; continue skips to the next iteration."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Conditionals,
+        its:Py_Lists ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:DifficultyLevel a owl:Class ;
+    rdfs:comment "Beginner / Intermediate / Advanced."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+its:Np_ArrayCreation a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Creating NumPy arrays"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "np.array, zeros, ones, arange, linspace."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """import numpy as np
+a = np.array([1, 2, 3])
+z = np.zeros((2, 3))
+r = np.arange(0, 10, 2)       # [0 2 4 6 8]
+l = np.linspace(0, 1, 5)      # [0. .25 .5 .75 1.]"""^^xsd:string ;
+    its:hasExplanation """The ndarray is a fixed-type, n-dimensional array. Create from lists with np.array, or with
+np.zeros(shape), np.ones(shape), np.arange(start, stop, step), np.linspace(start, stop, num)."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Lists,
+        its:Py_Modules ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Np_Indexing a its:NumPyConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Indexing and slicing arrays"^^xsd:string ;
+    its:belongsToLibrary its:NumPy ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Element, row, column and slice access on 1-D and 2-D arrays."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """m = np.arange(12).reshape(3, 4)
+print(m[1, 2])     # 6
+print(m[:, 0])     # [0 4 8]"""^^xsd:string ;
+    its:hasExplanation """For 2-D arrays use m[row, col]. m[0] is the first row, m[:, 0] the first column, m[1:3, ::2]
+a sub-block. Slices are VIEWS: modifying them changes the original. Use .copy() to avoid that."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Attributes ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Functions a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Functions"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Defining functions, parameters, default arguments and return values."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """def mean(values):
+    return sum(values) / len(values)
+
+print(mean([2, 4, 6]))   # 4.0"""^^xsd:string ;
+    its:hasExplanation """def defines a function. return sends a value back (a function without return gives None).
+Parameters can have defaults: def f(x, scale=2). Keep functions small and single-purpose."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Loops ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Py_Lists a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Lists"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Mutable ordered collections: indexing, slicing, append, sort."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """nums = [3, 1, 2]
+nums.append(5)
+nums.sort()
+print(nums, nums[-1], sum(nums))   # [1, 2, 3, 5] 5 11"""^^xsd:string ;
+    its:hasExplanation """A list is an ordered, mutable collection: nums = [3, 1, 2].
+Methods: append, extend, insert, pop, remove, sort. Built-ins: len, sum, min, max, sorted.
+Negative indices count from the end: nums[-1] is the last element."""^^xsd:string ;
+    its:hasPrerequisite its:Py_Variables ;
+    its:masteryThreshold 0.95 ;
+    its:relatedTo its:Np_ArrayCreation ;
+    its:targetsBloomLevel its:Apply .
+
+its:Remember a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Remember"^^xsd:string ;
+    its:levelValue 1 .
+
+its:Sk_Workflow a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "The ML workflow and estimator API"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "Features X, target y, and the fit / predict / score API."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X, y)
+preds = model.predict(X_new)"""^^xsd:string ;
+    its:hasExplanation """Every scikit-learn estimator follows the same API: create it, call .fit(X, y) to learn,
+then .predict(X_new). X is 2-D (n_samples, n_features); y is 1-D. .score() gives a default metric."""^^xsd:string ;
+    its:hasPrerequisite its:Pd_DataFrame,
+        its:Py_OOP ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Understand .
+
+its:belongsToLibrary a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain its:Concept ;
+    rdfs:range its:Library .
+
+its:Analyze a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Analyze"^^xsd:string ;
+    its:levelValue 4 .
+
+its:Evaluate a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Evaluate"^^xsd:string ;
+    its:levelValue 5 .
+
+its:MC_NoneReturn a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Function returns None (missing return)"^^xsd:string ;
+    its:errorPattern "(NoneType|got None|returned None|is None)"^^xsd:string ;
+    its:hasDescription "A function without a return statement returns None. Printing a value is not the same as returning it."^^xsd:string ;
+    its:remediatedBy its:Py_Functions .
+
+its:MC_OffByOne a its:Misconception,
+        owl:NamedIndividual ;
+    rdfs:label "Off-by-one / index out of range"^^xsd:string ;
+    its:errorPattern "IndexError: (list|string|tuple) index out of range|IndexError: index \\d+ is out of bounds"^^xsd:string ;
+    its:hasDescription "Indices start at 0 and the last valid index is len(x) - 1; range(n) stops at n - 1."^^xsd:string ;
+    its:remediatedBy its:Np_Indexing,
+        its:Py_Lists .
+
+its:Pd_Selection a its:PandasConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Selecting data (loc / iloc)"^^xsd:string ;
+    its:belongsToLibrary its:Pandas ;
+    its:estimatedMinutes 30 ;
+    its:hasDescription "Column selection, label-based .loc and position-based .iloc."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """df.loc[0, "score"]        # by label
+df.iloc[:, 1]             # second column by position
+df.loc[df["score"] > 80, ["name"]]"""^^xsd:string ;
+    its:hasExplanation """df["col"] returns a Series; df[["a", "b"]] returns a DataFrame.
+.loc[row_labels, col_labels] is label-based and slice ends are INCLUSIVE.
+.iloc[row_pos, col_pos] is position-based and slice ends are EXCLUSIVE."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Indexing,
+        its:Pd_DataFrame ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Sk_Preprocessing a its:ScikitLearnConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Feature scaling"^^xsd:string ;
+    its:belongsToLibrary its:ScikitLearn ;
+    its:estimatedMinutes 25 ;
+    its:hasDescription "StandardScaler and MinMaxScaler, and avoiding data leakage."^^xsd:string ;
+    its:hasDifficulty its:Intermediate ;
+    its:hasExampleCode """from sklearn.preprocessing import StandardScaler
+sc = StandardScaler()
+X_tr_s = sc.fit_transform(X_tr)
+X_te_s = sc.transform(X_te)"""^^xsd:string ;
+    its:hasExplanation """Many models need features on similar scales. StandardScaler gives mean 0 and std 1.
+fit the scaler on TRAINING data only, then transform both train and test (fit_transform on train)."""^^xsd:string ;
+    its:hasPrerequisite its:Np_Broadcasting,
+        its:Sk_TrainTestSplit ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Apply .
+
+its:Exercise a owl:Class ;
+    rdfs:comment "An assessment item used to update the learner model."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty its:assessesConcept ;
+            owl:someValuesFrom its:Concept ],
+        its:LearningResource ;
+    owl:disjointWith its:Hint .
+
+its:Matplotlib a its:Library,
+        owl:NamedIndividual ;
+    rdfs:label "Matplotlib"^^xsd:string ;
+    its:documentationURL "https://matplotlib.org/stable/users/explain/quick_start.html"^^xsd:string ;
+    its:importStatement "matplotlib.pyplot as plt"^^xsd:string ;
+    its:libraryDependsOn its:NumPy ;
+    its:libraryVersion "3.7+"^^xsd:string .
+
+its:MatplotlibConcept a owl:Class ;
+    rdfs:comment "Concept of the Matplotlib library."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:Matplotlib ;
+                        owl:onProperty its:belongsToLibrary ] ) ] .
+
+its:Py_Variables a its:PythonConcept,
+        owl:NamedIndividual ;
+    rdfs:label "Variables and data types"^^xsd:string ;
+    its:belongsToLibrary its:CorePython ;
+    its:estimatedMinutes 20 ;
+    its:hasDescription "Names, assignment and the built-in types int, float, str and bool."^^xsd:string ;
+    its:hasDifficulty its:Beginner ;
+    its:hasExampleCode """age = 21
+gpa = 3.6
+name = "Asha"
+is_enrolled = True
+print(type(gpa))   # <class 'float'>"""^^xsd:string ;
+    its:hasExplanation """A variable is a name that refers to a value. Python is dynamically typed: the type
+belongs to the value, not to the name. Use type() to inspect a value's type.
+Core scalar types: int (whole numbers), float (decimals), str (text), bool (True/False)."""^^xsd:string ;
+    its:masteryThreshold 0.95 ;
+    its:targetsBloomLevel its:Remember .
+
+its:BloomLevel a owl:Class ;
+    rdfs:comment "Level of Bloom's revised taxonomy."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+its:Understand a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Understand"^^xsd:string ;
+    its:levelValue 2 .
+
+its:NumPyConcept a owl:Class ;
+    rdfs:comment "Concept of the NumPy library."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:NumPy ;
+                        owl:onProperty its:belongsToLibrary ] ) ] .
+
+its:Library a owl:Class ;
+    rdfs:comment "A Python library (or core Python itself)."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+its:MultipleChoiceQuestion a owl:Class ;
+    rdfs:comment "Exercise with a fixed set of options and one correct answer."^^xsd:string ;
+    rdfs:subClassOf its:Exercise .
+
+its:Pandas a its:Library,
+        owl:NamedIndividual ;
+    rdfs:label "pandas"^^xsd:string ;
+    its:documentationURL "https://pandas.pydata.org/docs/user_guide/10min.html"^^xsd:string ;
+    its:importStatement "pandas as pd"^^xsd:string ;
+    its:libraryDependsOn its:NumPy ;
+    its:libraryVersion "2.0+"^^xsd:string .
+
+its:PandasConcept a owl:Class ;
+    rdfs:comment "Concept of the pandas library."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:Pandas ;
+                        owl:onProperty its:belongsToLibrary ] ) ] .
+
+its:ScikitLearn a its:Library,
+        owl:NamedIndividual ;
+    rdfs:label "scikit-learn"^^xsd:string ;
+    its:documentationURL "https://scikit-learn.org/stable/getting_started.html"^^xsd:string ;
+    its:importStatement "sklearn"^^xsd:string ;
+    its:libraryDependsOn its:NumPy,
+        its:Pandas ;
+    its:libraryVersion "1.3+"^^xsd:string .
+
+its:ScikitLearnConcept a owl:Class ;
+    rdfs:comment "Concept of the scikit-learn library."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:ScikitLearn ;
+                        owl:onProperty its:belongsToLibrary ] ) ] .
+
+its:NumPy a its:Library,
+        owl:NamedIndividual ;
+    rdfs:label "NumPy"^^xsd:string ;
+    its:documentationURL "https://numpy.org/doc/stable/user/absolute_beginners.html"^^xsd:string ;
+    its:importStatement "numpy as np"^^xsd:string ;
+    its:libraryDependsOn its:CorePython ;
+    its:libraryVersion "1.26+"^^xsd:string .
+
+its:PythonConcept a owl:Class ;
+    rdfs:comment "Concept of the core Python language."^^xsd:string ;
+    rdfs:subClassOf its:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( its:Concept [ a owl:Restriction ;
+                        owl:hasValue its:CorePython ;
+                        owl:onProperty its:belongsToLibrary ] ) ] .
+
+its:CorePython a its:Library,
+        owl:NamedIndividual ;
+    rdfs:label "Core Python"^^xsd:string ;
+    its:documentationURL "https://docs.python.org/3/tutorial/"^^xsd:string ;
+    its:importStatement ""^^xsd:string ;
+    its:libraryVersion "3.10+"^^xsd:string .
+
+its:Advanced a its:DifficultyLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Advanced"^^xsd:string ;
+    its:levelValue 3 .
+
+its:Misconception a owl:Class ;
+    rdfs:comment "A known bug/misconception (bug library) detected from learner errors."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty its:remediatedBy ;
+            owl:someValuesFrom its:Concept ],
+        owl:Thing .
+
+its:Concept a owl:Class ;
+    rdfs:comment "A unit of domain knowledge the learner must master (knowledge component)."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass its:Library ;
+            owl:onProperty its:belongsToLibrary ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        owl:Thing .
+
+its:Intermediate a its:DifficultyLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Intermediate"^^xsd:string ;
+    its:levelValue 2 .
+
+its:Beginner a its:DifficultyLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Beginner"^^xsd:string ;
+    its:levelValue 1 .
+
+its:CodingExercise a owl:Class ;
+    rdfs:comment "Exercise auto-graded by executing learner code against unit tests."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty its:hasTestCode ;
+            owl:someValuesFrom xsd:string ],
+        its:Exercise ;
+    owl:disjointWith its:MultipleChoiceQuestion .
+
+its:Apply a its:BloomLevel,
+        owl:NamedIndividual ;
+    rdfs:label "Apply"^^xsd:string ;
+    its:levelValue 3 .
+
+its:Hint a owl:Class ;
+    rdfs:comment "A graded hint attached to an exercise (ordered by hintOrder)."^^xsd:string ;
+    rdfs:subClassOf its:LearningResource .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( its:PythonConcept its:NumPyConcept its:PandasConcept its:MatplotlibConcept its:ScikitLearnConcept ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( its:Concept its:LearningResource its:Misconception its:Library its:DifficultyLevel its:BloomLevel its:Learner ) .
+
