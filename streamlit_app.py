@@ -1,14 +1,22 @@
 """Hosted study interface. Never execute visitor code on the server."""
 from pathlib import Path
 import streamlit as st
-from its.knowledge_base import DEFAULT_OWL, KnowledgeBase
+ROOT = Path(__file__).resolve().parent
+if (ROOT / "its" / "knowledge_base.py").exists():
+    from its.knowledge_base import KnowledgeBase
+else:
+    from knowledge_base import KnowledgeBase
+
+DEFAULT_OWL = ROOT / "ontology" / "python_its.owl"
+if not DEFAULT_OWL.exists():
+    DEFAULT_OWL = ROOT / "python_its.owl"
 
 st.set_page_config(page_title="PyDS Tutor", page_icon="📚")
 
 
 @st.cache_data
 def curriculum(version):
-    kb = KnowledgeBase()
+    kb = KnowledgeBase(str(DEFAULT_OWL))
     return ([kb.concepts[k] for k in kb.topological_order()],
             kb.exercises, kb.misconceptions)
 
@@ -74,3 +82,4 @@ else:
     if m.remediation_concepts:
         st.info("Review · " + ", ".join(names[k] for k in m.remediation_concepts))
 score.progress(len(passed) / max(1, len(quizzes)), text=f"Quiz · {len(passed)} of {len(quizzes)} correct")
+
